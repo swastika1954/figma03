@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Createx</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    /* ── RESET ── */
+    * { padding: 0; margin: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f7f7f7; }
+
+    /* ── PAGE 1: HERO ── */
+    .pg1 {
+      background-color: #FEDCD1;
+      width: 100%;
+      min-height: 100vh;
+      background-image: url("./background.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+    }
+    #gs {
+      background-color: #F75E05;
+      border: none;
+      height: 52px;
+      width: 207px;
+      color: white;
+    }
+    #li {
+      border: none;
+      background-color: #FEDCD1;
+      height: 52px;
+      width: 179px;
+    }
+    .nav-center a { text-decoration: none; color: black; }
+    .nav-center { display: flex; gap: 40px; height: 26px; }
+    .custom-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 20px 5%;
+      width: 100%;
+    }
+    .nav-right { display: flex; gap: 12px; }
+    #logo { width: 130px; height: 22px; }
+    .mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 0 5%;
+      flex: 1;
+    }
+    .box1 { display: flex; flex-direction: column; max-width: 520px; }
+    .box2 {
+      width: min(602px, 100%);
+      aspect-ratio: 602 / 551;
+      background-image: url("./illustration.png");
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center;
+    }
+    .play-video {
+      width: 172px;
+      height: 84px;
+      background-image: url("./play-video.png");
+      background-repeat: no-repeat;
+      background-size: contain;
+      margin-bottom: 24px;
+    }
+    .hero-text {
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    .buttons { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+    .abtus {
+      width: 148px; height: 52px;
+      color: #F75E05; border: 1px solid #F75E05;
+      padding: 10px 40px; cursor: pointer; background: none;
+    }
+    .explr {
+      background-color: #F75E05;
+      width: 201px; height: 52px;
+      color: white; padding: 10px 40px; cursor: pointer; border: none;
+    }
+    .statistics {
+      display: flex; flex-wrap: wrap;
+      gap: 24px 40px; align-items: center;
+      padding: 24px 5% 40px;
+    }
+    .item { display: flex; gap: 10px; align-items: center; }
+    .item p { margin: 0; }
+    .ellipse {
+      background-color: #FF3F3A;
+      width: 8px; height: 8px;
+      border-radius: 50%; flex-shrink: 0;
+    }
+
+    /* ── SECTION: WHO WE ARE ── */
+    .who-section { padding: 80px 0; }
+    .subtitle {
+      text-transform: uppercase;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 1px; color: #6c757d;
+      margin-bottom: 10px;
+    }
+    .sec-title { font-size: 36px; font-weight: 700; margin-bottom: 25px; }
+    .check-list { list-style: none; padding: 0; }
+    .check-list li {
+      margin-bottom: 15px; display: flex;
+      align-items: start; font-size: 15px; color: #555;
+    }
+    .check-list li::before {
+      content: "✔"; color: #ff3d00;
+      font-weight: bold; margin-right: 10px;
+    }
+    .btn-orange {
+      background: #ff3d00; color: white;
+      border: none; padding: 10px 22px;
+      border-radius: 4px; margin-top: 20px; cursor: pointer;
+    }
+    .btn-orange:hover { background: #e63600; }
+    .image-box img { width: 100%; border-radius: 6px; }
+
+    /* ── SECTION: COURSES ── */
+    .courses-section { padding: 80px 0; background: #f8f9fa; }
+    .course-card {
+      background: white; border-radius: 8px;
+      overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+    .course-card:hover { transform: translateY(-5px); }
+    .course-img { width: 120px; height: 120px; object-fit: cover; }
+
+    /* ── SECTION: BENEFITS ── */
+    .benefits-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+    }
+    .benefits-label {
+      text-align: center; font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #333; margin-bottom: 14px;
+    }
+    .benefits-title {
+      text-align: center; font-size: 42px;
+      font-weight: 800; margin-bottom: 40px;
+    }
+    .tabs {
+      display: flex; justify-content: center;
+      gap: 10px; margin-bottom: 52px; flex-wrap: wrap;
+    }
+    .tab {
+      display: flex; align-items: center; gap: 7px;
+      padding: 10px 22px; border-radius: 6px;
+      border: 1.5px solid transparent; font-size: 14px;
+      cursor: pointer; background: none; color: #444;
+      transition: all 0.2s;
+    }
+    .tab:hover { color: #111; }
+    .tab.active { border-color: #e63030; color: #e63030; font-weight: 600; }
+    .tab svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .benefits-content { display: flex; align-items: center; gap: 60px; }
+    .text-side { flex: 1; max-width: 440px; }
+    .text-side h3 {
+      font-size: 26px; font-weight: 800;
+      margin-bottom: 18px; line-height: 1.25;
+    }
+    .text-side p { font-size: 14.5px; line-height: 1.75; color: #555; }
+    .illustration-side {
+      flex: 1; display: flex;
+      justify-content: center; align-items: flex-end;
+    }
+    .illustration-side img { width: 100%; max-width: 420px; }
+
+    /* ── SECTION: EVENTS ── */
+    .events-section {
+      background: #fadadd; padding: 60px 40px 70px;
+      position: relative; overflow: hidden;
+    }
+    .events-section::before {
+      content: ''; position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px; border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+    }
+    .dot-grid {
+      position: absolute; bottom: 60px; left: 30px;
+      display: grid; grid-template-columns: repeat(10, 8px);
+      gap: 5px; opacity: 0.35;
+    }
+    .dot-grid span {
+      width: 3px; height: 3px; background: #c97070;
+      border-radius: 50%; display: block;
+    }
+    .section-label {
+      text-align: center; font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; color: #555; margin-bottom: 10px;
+    }
+    .section-title {
+      text-align: center; font-size: 38px;
+      font-weight: 800; color: #111; margin-bottom: 36px;
+    }
+    .events-list {
+      max-width: 780px; margin: 0 auto 40px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .event-card {
+      background: #fff; border-radius: 10px;
+      padding: 22px 28px; display: flex;
+      align-items: center; gap: 24px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    }
+    .event-date { min-width: 54px; }
+    .event-date .day { font-size: 36px; font-weight: 800; color: #e63030; line-height: 1; }
+    .event-date .month { font-size: 13px; color: #333; font-weight: 600; }
+    .event-date .time { font-size: 12px; color: #888; }
+    .event-info { flex: 1; }
+    .event-info .ev-title { font-size: 14.5px; font-weight: 600; color: #111; margin-bottom: 3px; }
+    .event-info .ev-type { font-size: 13px; color: #888; }
+    .btn-outline-red {
+      border: 1.5px solid #e63030; color: #e63030;
+      background: none; padding: 9px 20px; border-radius: 6px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline-red:hover { background: #e63030; color: #fff; }
+    .btn-filled-red {
+      background: #e63030; color: #fff; border: none;
+      padding: 9px 20px; border-radius: 6px;
+      font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .event-card.active { background: #e63030; }
+    .event-card.active .day { color: #fff !important; }
+    .event-card.active .month { color: #ffcccc !important; }
+    .event-card.active .time { color: #ffcccc !important; }
+    .event-card.active .ev-title { color: #fff !important; }
+    .event-card.active .ev-type { color: #ffcccc !important; }
+    .event-card.active .btn-outline-red { border-color: #fff; color: #fff; }
+    .event-card.active .btn-outline-red:hover { background: #fff; color: #e63030; }
+    .events-cta { display: flex; justify-content: center; align-items: center; gap: 20px; }
+    .events-cta span { font-size: 20px; font-weight: 700; color: #111; }
+
+    /* ── SECTION: CERTIFICATE ── */
+    .cert-outer { background: #fff; padding: 70px 60px; }
+    .cert-section {
+      display: flex; align-items: center; gap: 60px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .cert-text { flex: 1; max-width: 360px; }
+    .cert-label-text {
+      font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; color: #888; margin-bottom: 14px;
+    }
+    .cert-text h2 { font-size: 36px; font-weight: 800; line-height: 1.2; color: #111; margin-bottom: 20px; text-align: left; }
+    .cert-text p { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 28px; }
+    .logos { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    .logo-badge { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #333; }
+    .logo-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: #fff;
+    }
+    .cert-visual { flex: 1; position: relative; }
+    .cert-card {
+      background: #fff; border-radius: 10px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+      overflow: hidden; position: relative;
+    }
+    .cert-body { padding: 30px 40px 36px; text-align: center; }
+    .cert-card-title { font-size: 28px; font-weight: 900; letter-spacing: 6px; color: #e63030; margin-bottom: 14px; }
+    .presented-to { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+    .recipient { font-size: 28px; font-weight: 300; font-family: Georgia, serif; color: #111; margin-bottom: 16px; }
+    .cert-desc { font-size: 11.5px; color: #888; line-height: 1.7; max-width: 300px; margin: 0 auto 24px; }
+    .cert-sigs { display: flex; justify-content: space-around; }
+    .sig { text-align: center; }
+    .sig-name { font-family: Georgia, serif; font-size: 16px; font-style: italic; color: #333; margin-bottom: 2px; }
+    .sig-role { font-size: 10px; color: #aaa; letter-spacing: 0.5px; }
+    .cert-shape { position: absolute; border-radius: 50%; }
+    .cert-dot-teal { width: 12px; height: 12px; background: #4ecdc4; top: 48%; left: 6%; }
+    .cert-dot-gold { width: 10px; height: 10px; background: #f5c842; bottom: 20%; left: 50%; }
+    .cert-dot-sm { width: 8px; height: 8px; background: #3498db; top: 30%; right: 5%; }
+
+    /* ── SECTION: TUTORS ── */
+    .tutors-section {
+      background-image: url("./background2.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .tutors-section h2 { font-size: 38px; font-weight: 800; color: #fff; margin-bottom: 8px; text-align: center; }
+    .tutors-section .section-label { color: rgba(255,255,255,0.7); }
+    .tutors-grid {
+      display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 24px;
+      max-width: 1000px; margin: 40px auto 0;
+    }
+    .tutor-card { text-align: center; }
+    .tutor-card img {
+      width: 140px; height: 140px;
+      border-radius: 50%; object-fit: cover;
+      border: 4px solid #fff;
+    }
+    .tutor-card .tutor-name { color: #fff; font-weight: 700; margin-top: 10px; font-size: 15px; }
+    .tutor-card .tutor-role { color: rgba(255,255,255,0.65); font-size: 13px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 991px) {
+      .nav-center { display: none; }
+      .mid { justify-content: center; padding-top: 32px; }
+      .box1 { align-items: center; text-align: center; }
+      .statistics { justify-content: center; }
+      .ellipse { display: none; }
+      .benefits-content { flex-direction: column; }
+      .cert-section { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      #gs { width: auto; padding: 0 16px; }
+      #li { width: auto; padding: 0 16px; }
+      .buttons { justify-content: center; }
+    }
+
+    :root {
+    --primary-color: #FF4C3B;
+    --bg-yellow: #F7D046;
+    --text-dark: #1E212C;
+    --text-light: #787A80;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: #fcfcfc;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.overline {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 40px;
+    margin-top: 0;
+}
+
+/* Team Section */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+}
+
+.slider-controls .arrow {
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 15px;
+    color: var(--text-light);
+}
+
+.arrow.active {
+    background: var(--primary-color);
+    color: white;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.team-card {
+    text-align: left;
+}
+
+.image-wrapper {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    height: 350px;
+}
+
+.yellow-bg { background-color: var(--bg-yellow); }
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.social-overlay {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    display: flex;
+    gap: 10px;
+    color: white;
+    font-size: 14px;
+}
+
+.team-card h3 { font-size: 18px; margin-bottom: 5px; }
+.team-card p { color: var(--text-light); font-size: 14px; }
+
+/* Testimonials Section */
+.text-center { text-align: center; }
+
+.testimonial-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.testimonial-card {
+    background: white;
+    padding: 50px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    max-width: 800px;
+    position: relative;
+}
+
+.quote-icon {
+    color: var(--primary-color);
+    font-size: 24px;
+    position: absolute;
+    left: 40px;
+    top: 50px;
+}
+
+.testimonial-text {
+    font-size: 18px;
+    margin-bottom: 30px;
+    padding-left: 30px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-left: 30px;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+.user-info h4 { margin: 0; }
+.user-info p { margin: 0; color: var(--text-light); font-size: 14px; }
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.dot {
+    width: 30px;
+    height: 3px;
+    background: #D7DADD;
+}
+
+.dot.active { background: #424551; }
+
+.arrow-main.active {
+    background: var(--primary-color);
+    color: white;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+}
+:root {
+    --primary: #FF5A30;
+    --text-main: #1E212C;
+    --text-muted: #787A80;
+    --bg-blue: #B3D4E5;
+    --bg-green: #C5EAD9;
+    --bg-yellow: #FFF3B3;
+    --bg-pink: #FEE0D7;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    margin: 0;
+    color: var(--text-main);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+.overline {
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 38px;
+    margin: 0;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    padding: 12px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+/* Blog Styles */
+.blog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.post-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.post-thumb {
+    height: 240px;
+    border-radius: 4px;
+    position: relative;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.thumb-blue { background-color: var(--bg-blue); }
+.thumb-green { background-color: var(--bg-green); }
+.thumb-yellow { background-color: var(--bg-yellow); }
+
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.post-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.post-card h3 {
+    font-size: 18px;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+}
+
+.post-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.read-more {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.read-more:hover { color: var(--primary); }
+
+/* Subscribe Styles */
+.subscribe-section {
+    background-color: var(--bg-pink);
+    background-image: url("");
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.subscribe-form {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.subscribe-form input {
+    width: 350px;
+    padding: 12px 16px;
+    border: 1px solid #D7DADD;
+    border-radius: 4px;
+    outline: none;
+}
+.main-footer {
+    background-color: #1E212C;
+    color: #FFFFFF;
+    padding-top: 80px;
+    font-size: 14px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr 2fr;
+    gap: 40px;
+    padding-bottom: 60px;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.footer-logo span { color: #FF5A30; }
+
+.brand-info p {
+    opacity: 0.6;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    color: #FFFFFF;
+    opacity: 0.6;
+    font-size: 18px;
+    transition: opacity 0.3s;
+}
+
+.social-links a:hover { opacity: 1; }
+
+.footer-col h4 {
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li { margin-bottom: 12px; }
+
+.footer-col a {
+    text-decoration: none;
+    color: #FFFFFF;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.footer-col a:hover { opacity: 1; }
+
+/* Newsletter */
+.input-group {
+    position: relative;
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 12px 15px;
+    color: white;
+}
+
+.input-group button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.disclaimer {
+    font-size: 10px;
+    opacity: 0.6;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    background-color: #292C37;
+    padding: 20px 0;
+}
+
+.bottom-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.heart { color: #FF5A30; }
+
+.go-top {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       SECTION 1: HERO
+  ══════════════════════════════ -->
+  <div class="pg1">
+    <div class="custom-navbar">
+      <div class="nav-left">
+        <img src="./logo.png" id="logo" alt="Createx">
+      </div>
+      <div class="nav-center">
+        <a href="#">About Us</a>
+        <a href="#">Courses</a>
+        <a href="#">Events</a>
+        <a href="#">Blog</a>
+        <a href="#">Contacts</a>
+      </div>
+      <div class="nav-right">
+        <button id="gs">Get consultation</button>
+        <button id="li">Log in/Register</button>
+      </div>
+    </div>
+
+    <div class="mid">
+      <div class="box1">
+        <div class="play-video"></div>
+        <div class="hero-text">Enjoy studying with Createx Online Courses</div>
+        <div class="buttons">
+          <button class="abtus">About us</button>
+          <button class="explr">Explore courses</button>
+        </div>
+      </div>
+      <div class="box2"></div>
+    </div>
+
+    <div class="statistics">
+      <div class="item"><h1>1200</h1><p>Students graduated</p></div>
+      <div class="ellipse"></div>
+      <div class="item"><h1>84</h1><p>Completed courses</p></div>
+      <div class="ellipse"></div>
+      <div class="item"><h1>16</h1><p>Qualified tutors</p></div>
+      <div class="ellipse"></div>
+      <div class="item"><h1>5</h1><p>Years of experience</p></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SECTION 2: WHO WE ARE
+  ══════════════════════════════ -->
+  <section class="who-section">
+    <div class="container">
+      <div class="row align-items-center gx-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <div class="image-box">
+            <img src="./image56.png" alt="student">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="subtitle">WHO WE ARE</div>
+          <div class="sec-title">Why Createx?</div>
+          <ul class="check-list">
+            <li>A fermentum in morbi pretium aliquam adipiscing donec tempus.</li>
+            <li>Vulputate placerat amet pulvinar lorem nisl.</li>
+            <li>Consequat feugiat habitant gravida quisque elit bibendum id adipiscing sed.</li>
+            <li>Etiam duis lobortis in fames ultrices commodo nibh.</li>
+            <li>Tincidunt sagittis neque sem ac eget.</li>
+            <li>Ultricies amet justo et eget quisque purus vulputate dapibus tortor.</li>
+          </ul>
+          <button class="btn-orange">More about us</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 3: FEATURED COURSES
+  ══════════════════════════════ -->
+  <section class="courses-section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+          <div class="subtitle">READY TO LEARN?</div>
+          <div class="sec-title">Featured Courses</div>
+        </div>
+        <button class="btn btn-outline-danger">View all courses</button>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="course-card d-flex">
+            <img src="./6.png" class="course-img" alt="">
+            <div class="p-3">
+              <span class="badge bg-success">Marketing</span>
+              <h6 class="mt-2">The Ultimate Google Ads Training Course</h6>
+              <p class="mb-1 text-danger">$100 <span class="text-muted">| by Jerome Bell</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="course-card d-flex">
+            <img src="./3.png" class="course-img" alt="">
+            <div class="p-3">
+              <span class="badge bg-primary">Management</span>
+              <h6 class="mt-2">Product Management Fundamentals</h6>
+              <p class="mb-1 text-danger">$480 <span class="text-muted">| by Marvin McKinney</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="course-card d-flex">
+            <img src="./9.png" class="course-img" alt="">
+            <div class="p-3">
+              <span class="badge bg-warning text-dark">HR & Recruiting</span>
+              <h6 class="mt-2">HR Management and Analytics</h6>
+              <p class="mb-1 text-danger">$200 <span class="text-muted">| by Leslie Alexander</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="course-card d-flex">
+            <img src="./5.png" class="course-img" alt="">
+            <div class="p-3">
+              <span class="badge bg-success">Marketing</span>
+              <h6 class="mt-2">Brand Management & PR Communications</h6>
+              <p class="mb-1 text-danger">$530 <span class="text-muted">| by Kristin Watson</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="course-card d-flex">
+            <img src="./2.png" class="course-img" alt="">
+            <div class="p-3">
+              <span class="badge bg-primary">Management</span>
+              <h6 class="mt-2">Business Development Management</h6>
+              <p class="mb-1 text-danger">$400 <span class="text-muted">| by Dianne Russell</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="course-card d-flex">
+            <img src="./4.png" class="course-img" alt="">
+            <div class="p-3">
+              <span class="badge bg-danger">Design</span>
+              <h6 class="mt-2">Graphic Design Basic</h6>
+              <p class="mb-1 text-danger">$500 <span class="text-muted">| by Guy Hawkins</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 4: BENEFITS
+  ══════════════════════════════ -->
+  <div class="benefits-section">
+    <p class="benefits-label">Our Benefits</p>
+    <h2 class="benefits-title">That's how we do it</h2>
+
+    <div class="tabs">
+      <button class="tab active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Experienced Tutors
+      </button>
+      <button class="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+        Feedback &amp; Support
+      </button>
+      <button class="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        24/7 Online Library
+      </button>
+      <button class="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Community
+      </button>
+    </div>
+
+    <div class="benefits-content">
+      <div class="text-side">
+        <h3>Only practicing tutors</h3>
+        <p>Urna nisi, arcu cras nunc. Aenean quam est lobortis mi non fames dictum suspendisse. Morbi mauris cras massa ut dolor quis sociis mollis augue. Nunc, sodales tortor sit diam mi amet massa. Fermentum diam diam sociis vestibulum. Nulla nisl accumsan, id dignissim massa ut amet. Amet enim, nisi tempus vehicula.</p>
+      </div>
+      <div class="illustration-side">
+        <img src="./illustration2.png" alt="illustration">
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SECTION 5: EVENTS
+  ══════════════════════════════ -->
+  <section class="events-section">
+    <div class="dot-grid" id="dotGrid"></div>
+    <p class="section-label">Our Events</p>
+    <h2 class="section-title">Lectures &amp; workshops</h2>
+    <div class="events-list">
+      <div class="event-card">
+        <div class="event-date">
+          <div class="day">05</div>
+          <div class="month">August</div>
+          <div class="time">11:00 – 14:00</div>
+        </div>
+        <div class="event-info">
+          <div class="ev-title">Formation of the organizational structure of the company in the face of uncertainty.</div>
+          <div class="ev-type">Online master-class</div>
+        </div>
+        <button class="btn-outline-red">View more</button>
+      </div>
+      <div class="event-card active">
+        <div class="event-date">
+          <div class="day">24</div>
+          <div class="month">July</div>
+          <div class="time">11:00 – 12:30</div>
+        </div>
+        <div class="event-info">
+          <div class="ev-title">Building a customer service department. Best Practices.</div>
+          <div class="ev-type">Online lecture</div>
+        </div>
+        <button class="btn-outline-red">View more</button>
+      </div>
+      <div class="event-card">
+        <div class="event-date">
+          <div class="day">16</div>
+          <div class="month">July</div>
+          <div class="time">10:00 – 13:00</div>
+        </div>
+        <div class="event-info">
+          <div class="ev-title">How to apply methods of speculative design in practice. Worldbuilding prototyping.</div>
+          <div class="ev-type">Online workshop</div>
+        </div>
+        <button class="btn-outline-red">View more</button>
+      </div>
+    </div>
+    <div class="events-cta">
+      <span>Do you want more?</span>
+      <button class="btn-filled-red">Explore all events</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SECTION 6: CERTIFICATE
+  ══════════════════════════════ -->
+  <div class="cert-outer">
+    <div class="cert-section">
+      <div class="cert-text">
+        <p class="cert-label-text">Createx Certificate</p>
+        <h2>Your expertise will be confirmed</h2>
+        <p>We are accredited by international professional organizations and institutes:</p>
+        <div class="logos">
+          <div class="logo-badge">
+            <div class="logo-icon" style="background:#2ecc71;">D</div>
+            <span>Del Mar<br>Strategy</span>
+          </div>
+          <div class="logo-badge">
+            <div class="logo-icon" style="background:#555; border-radius:2px;">S</div>
+            <span>Sentinal<br>Consulting</span>
+          </div>
+          <div class="logo-badge">
+            <div class="logo-icon" style="background:#27ae60;">N</div>
+            <span>National</span>
+          </div>
+        </div>
+      </div>
+      <div class="cert-visual">
+        <div class="cert-card">
+          <svg viewBox="0 0 500 90" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;">
+            <path d="M0 0 C80 80 160 0 240 60 C320 110 400 20 500 50 L500 0 Z" fill="#e63030"/>
+            <path d="M0 0 C100 60 200 10 300 70 C380 110 450 30 500 60 L500 0 Z" fill="#f5a623" opacity="0.7"/>
+            <path d="M0 20 C120 80 240 0 360 60 C420 90 470 40 500 50 L500 0 L0 0 Z" fill="#4ecdc4" opacity="0.5"/>
+            <path d="M0 40 C100 90 220 20 340 70 C420 100 480 50 500 60 L500 0 L0 0 Z" fill="#3498db" opacity="0.45"/>
+          </svg>
+          <div class="cert-body">
+            <div class="cert-card-title">CERTIFICATE</div>
+            <div class="presented-to">The certificate is presented to:</div>
+            <div class="recipient">Jacob William</div>
+            <div class="cert-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim.</div>
+            <div class="cert-sigs">
+              <div class="sig">
+                <div class="sig-name">Robert</div>
+                <div class="sig-role">Robert Douglas</div>
+              </div>
+              <div class="sig">
+                <div class="sig-name">Adam</div>
+                <div class="sig-role">Adam Harold</div>
+              </div>
+            </div>
+          </div>
+          <svg viewBox="0 0 500 60" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;transform:rotate(180deg);">
+            <path d="M0 20 C100 60 220 0 340 50 C420 80 480 30 500 40 L500 0 L0 0 Z" fill="#f5c842" opacity="0.5"/>
+            <path d="M0 30 C80 70 200 10 320 55 C400 85 460 40 500 50 L500 0 L0 0 Z" fill="#e63030" opacity="0.4"/>
+          </svg>
+          <div class="cert-shape cert-dot-teal"></div>
+          <div class="cert-shape cert-dot-gold"></div>
+          <div class="cert-shape cert-dot-sm"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SECTION 7: TUTORS
+  ══════════════════════════════ -->
+  <!-- Team Section -->
+  <section class="team-section">
+    <div class="container">
+        <p class="overline">BEST TUTORS ARE ALL HERE</p>
+        <div class="section-header">
+            <h2>Meet our team</h2>
+            <div class="slider-controls">
+                <span class="arrow prev">←</span>
+                <span class="arrow next active">→</span>
+            </div>
+        </div>
+
+        <div class="team-grid">
+            <!-- Team Card 1 -->
+            <div class="team-card">
+                <div class="image-wrapper yellow-bg">
+                    <img src="./2.png" alt="Dianne Russell">
+                    <div class="social-overlay">
+                        <i class="fab fa-facebook-f"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-linkedin-in"></i>
+                    </div>
+                </div>
+                <h3>Dianne Russell</h3>
+                <p>Founder and CEO</p>
+            </div>
+
+            <!-- Team Card 2 -->
+            <div class="team-card">
+                <div class="image-wrapper yellow-bg">
+                    <img src="./6.png" alt="Jerome Bell">
+                </div>
+                <h3>Jerome Bell</h3>
+                <p>Founder and Program Director</p>
+            </div>
+
+            <!-- Team Card 3 -->
+            <div class="team-card">
+                <div class="image-wrapper yellow-bg">
+                    <img src="./5.png" alt="Kristin Watson">
+                </div>
+                <h3>Kristin Watson</h3>
+                <p>Marketer, Curator of Marketing Course</p>
+            </div>
+
+            <!-- Team Card 4 -->
+            <div class="team-card">
+                <div class="image-wrapper yellow-bg">
+                    <img src="./3.png" alt="Marvin McKinney">
+                </div>
+                <h3>Marvin McKinney</h3>
+                <p>PM, Curator of Management Course</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <p class="overline text-center">TESTIMONIALS</p>
+        <h2 class="text-center">What our students say</h2>
+        
+        <div class="testimonial-wrapper">
+            <span class="arrow-main prev">←</span>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Justo, amet lectus quam 
+                    viverra mus lobortis fermentum amet, eu. Pulvinar eu sed purus facilisi. Vitae id turpis 
+                    tempus ornare turpis quis non. Congue tortor in euismod vulputate etiam eros. 
+                    Pulvinar neque pharetra arcu diam maecenas diam integer in.
+                </p>
+                <div class="user-info">
+                    <img src="./eleanor.png" alt="Eleanor Pena" class="avatar">
+                    <div>
+                        <h4>Eleanor Pena</h4>
+                        <p>Position, Course</p>
+                    </div>
+                </div>
+            </div>
+            <span class="arrow-main next active">→</span>
+        </div>
+        
+        <div class="pagination">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+</section>
+<!-- Blog Section -->
+<section class="blog-section">
+  <div class="container">
+      <div class="blog-header">
+          <div>
+              <p class="overline">OUR BLOG</p>
+              <h2>Latest posts</h2>
+          </div>
+          <a href="#" class="btn-primary">Go to blog</a>
+      </div>
+
+      <div class="blog-grid">
+          <!-- Post 1 -->
+          <article class="post-card">
+              <div class="post-thumb thumb-blue">
+                  <span class="badge"><i class="fas fa-microphone"></i> Podcast</span>
+                  <img src="./89.png" alt="Podcast Art">
+              </div>
+              <div class="post-meta">
+                  <span>Marketing</span> | <span><i class="far fa-calendar"></i> September 4, 2020</span> | <span><i class="far fa-clock"></i> 36 min</span>
+              </div>
+              <h3>What is traffic arbitrage and does it really make money?</h3>
+              <p>Pharetra, ullamcorper iaculis viverra parturient sed id sed. Convallis proin dignissim lacus, purus gravida...</p>
+              <a href="#" class="read-more">Listen <i class="fas fa-arrow-right"></i></a>
+          </article>
+
+          <!-- Post 2 -->
+          <article class="post-card">
+              <div class="post-thumb thumb-green">
+                  <span class="badge"><i class="fas fa-play-circle"></i> Video</span>
+                  <img src="./78.png" alt="Video Art">
+              </div>
+              <div class="post-meta">
+                  <span>Management</span> | <span><i class="far fa-calendar"></i> August 25, 2020</span> | <span><i class="far fa-clock"></i> 45 min</span>
+              </div>
+              <h3>What to do and who to talk to if you want to get feedback on the product</h3>
+              <p>Neque a, senectus consectetur odio in aliquet nec eu. Ultricies ac nibh urna urna sagittis faucibus...</p>
+              <a href="#" class="read-more">Watch <i class="fas fa-arrow-right"></i></a>
+          </article>
+
+          <!-- Post 3 -->
+          <article class="post-card">
+              <div class="post-thumb thumb-yellow">
+                  <span class="badge"><i class="far fa-file-alt"></i> Article</span>
+                  <img src="./45678.png" alt="Article Art">
+              </div>
+              <div class="post-meta">
+                  <span>Design</span> | <span><i class="far fa-calendar"></i> August 8, 2020</span>
+              </div>
+              <h3>Should you choose a creative profession if you are attracted to creativity?</h3>
+              <p>Curabitur nisl tincidunt eros venenatis vestibulum ac placerat. Tortor, viverra sed vulputate ultrices...</p>
+              <a href="#" class="read-more">Read <i class="fas fa-arrow-right"></i></a>
+          </article>
+      </div>
+  </div>
+</section>
+
+<!-- Subscribe Section -->
+<section class="subscribe-section">
+  <div class="container">
+      <p class="overline">DON'T MISS ANYTHING</p>
+      <h2>Subscribe to the Createx School<br>announcements</h2>
+      
+      <form class="subscribe-form">
+          <input type="email" placeholder="Your working email" required>
+          <button type="submit" class="btn-primary">Subscribe</button>
+      </form>
+  </div>
+  <!-- Decorative background elements would be absolute positioned here -->
+</section>
+<footer class="main-footer">
+  <div class="container">
+      <div class="footer-grid">
+          <!-- Brand and Socials -->
+          <div class="footer-col brand-info">
+              <div class="footer-logo">CREATE<span>X</span></div>
+              <p>Createx Online School is a leader in online studying. We have lots of courses and programs from the main market experts. We provide relevant approaches to online learning, internships and employment in the largest companies in the country.</p>
+              <div class="social-links">
+                  <a href="#"><i class="fab fa-facebook-f"></i></a>
+                  <a href="#"><i class="fab fa-twitter"></i></a>
+                  <a href="#"><i class="fab fa-youtube"></i></a>
+                  <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                  <a href="#"><i class="fab fa-instagram"></i></a>
+                  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+          </div>
+
+          <!-- Site Map -->
+          <div class="footer-col">
+              <h4>SITE MAP</h4>
+              <ul>
+                  <li><a href="#">About Us</a></li>
+                  <li><a href="#">Courses</a></li>
+                  <li><a href="#">Events</a></li>
+                  <li><a href="#">Blog</a></li>
+                  <li><a href="#">Contacts</a></li>
+              </ul>
+          </div>
+
+          <!-- Courses -->
+          <div class="footer-col">
+              <h4>COURSES</h4>
+              <ul>
+                  <li><a href="#">Marketing</a></li>
+                  <li><a href="#">Management</a></li>
+                  <li><a href="#">HR & Recruiting</a></li>
+                  <li><a href="#">Design</a></li>
+                  <li><a href="#">Development</a></li>
+              </ul>
+          </div>
+
+          <!-- Contact Us -->
+          <div class="footer-col">
+              <h4>CONTACT US</h4>
+              <div class="contact-item">
+                  <i class="fas fa-phone-alt"></i>
+                  <a href="tel:4055550128">(405) 555-0128</a>
+              </div>
+              <div class="contact-item">
+                  <i class="far fa-envelope"></i>
+                  <a href="mailto:hello@createx.com">hello@createx.com</a>
+              </div>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="footer-col newsletter">
+              <h4>SIGN UP TO OUR NEWSLETTER</h4>
+              <div class="input-group">
+                  <input type="email" placeholder="Email address">
+                  <button type="submit">→</button>
+              </div>
+              <p class="disclaimer">*Subscribe to our newsletter to receive communications and early updates from Createx SEO Agency.</p>
+          </div>
+      </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+      <div class="container">
+          <div class="bottom-flex">
+              <p>© All rights reserved. Made with <span class="heart">❤</span> by Createx Studio</p>
+              <a href="#top" class="go-top">GO TO TOP</a>
+          </div>
+      </div>
+  </div>
+</footer>
+</body>
+</html>

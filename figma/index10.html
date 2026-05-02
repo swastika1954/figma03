@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Createx - Contacts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #FF5A30;
+            --dark-blue: #1E212C;
+            --gray-text: #787A80;
+            --input-bg: #F4F7F9;
+            --border-color: #D7DADD;
+        }
+
+        body { font-family: 'Lato', sans-serif; margin: 0; color: #424551; background: #fff; }
+        .container { max-width: 1230px; margin: 0 auto; padding: 0 15px; }
+
+        /* --- Header --- */
+        header { padding: 20px 0; border-bottom: 1px solid #E5E8ED; }
+        nav { display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 24px; font-weight: 900; text-decoration: none; color: var(--dark-blue); }
+        .logo span { color: var(--primary-orange); }
+        .nav-links { list-style: none; display: flex; gap: 40px; margin: 0; padding: 0; font-weight: 700; font-size: 16px; }
+        .nav-links a { text-decoration: none; color: #424551; }
+        .nav-links a.active { color: var(--primary-orange); }
+        .header-actions { display: flex; align-items: center; gap: 35px; }
+        .btn-consult { background: var(--primary-orange); color: #fff; padding: 12px 32px; border-radius: 4px; text-decoration: none; font-weight: 700; }
+        .user-nav { font-weight: 700; color: #424551; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+
+        /* --- Top Section (Contact Info & Map) --- */
+        .contact-top { padding: 80px 0; display: flex; gap: 80px; }
+        .info-col { flex: 1; }
+        .overline { font-weight: 700; font-size: 16px; color: var(--dark-blue); letter-spacing: 1px; margin-bottom: 8px; display: block; }
+        h1 { font-size: 46px; font-weight: 900; color: var(--dark-blue); margin: 0 0 40px; }
+        
+        .contact-item { display: flex; gap: 15px; margin-bottom: 24px; }
+        .contact-item i { color: var(--primary-orange); font-size: 18px; margin-top: 5px; }
+        .contact-item div span { display: block; font-weight: 700; color: var(--gray-text); font-size: 14px; margin-bottom: 4px; }
+        .contact-item div p { margin: 0; font-size: 18px; color: var(--dark-blue); }
+
+        .follow-us { margin-top: 48px; }
+        .follow-us h5 { font-size: 16px; font-weight: 700; color: var(--dark-blue); margin-bottom: 24px; letter-spacing: 1px; }
+        .social-icons { display: flex; gap: 24px; color: var(--gray-text); font-size: 20px; }
+
+        .map-col { flex: 1.5; border-radius: 4px; overflow: hidden; height: 400px; background: #eee; }
+        .map-col img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- Form Section --- */
+        .form-section { padding: 100px 0 120px; display: flex; gap: 100px; align-items: center; }
+        .illustration-col { flex: 1; }
+        .illustration-col img { width: 100%; }
+        
+        .form-col { flex: 1.5; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full { grid-column: span 2; }
+        label { font-size: 14px; color: #424551; }
+        input, textarea { padding: 13px 16px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--input-bg); font-family: inherit; font-size: 16px; }
+        textarea { height: 120px; resize: none; }
+        
+        .form-footer { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; }
+        .checkbox-group { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: #424551; max-width: 350px; }
+        .checkbox-group input { margin-top: 4px; padding: 0; width: 16px; height: 16px; }
+        .btn-send { background: var(--primary-orange); color: #fff; border: none; padding: 16px 40px; border-radius: 4px; font-weight: 700; cursor: pointer; font-size: 16px; }
+
+        /* --- Footer --- */
+        footer { background: var(--dark-blue); color: #fff; padding: 80px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr 2fr; gap: 40px; margin-bottom: 60px; }
+        .footer-logo { font-size: 24px; font-weight: 900; margin-bottom: 24px; color: #fff; text-decoration: none; display: block; }
+        .footer-logo span { color: var(--primary-orange); }
+        .footer-desc { font-size: 12px; opacity: 0.6; line-height: 1.6; margin-bottom: 38px; }
+        .footer-socials { display: flex; gap: 20px; opacity: 0.6; }
+        .footer-col h4 { font-size: 16px; font-weight: 700; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-links { list-style: none; padding: 0; margin: 0; font-size: 14px; opacity: 0.6; }
+        .footer-links li { margin-bottom: 12px; }
+        .newsletter-field { position: relative; margin-top: 24px; }
+        .newsletter-field input { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); width: 100%; color: #fff; box-sizing: border-box; }
+        .newsletter-field i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); opacity: 0.6; cursor: pointer; }
+        .bottom-bar { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; font-size: 12px; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">CREATE<span>X</span></a>
+                <ul class="nav-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#" class="active">Contacts</a></li>
+                </ul>
+                <div class="header-actions">
+                    <a href="#" class="btn-consult">Get consultation</a>
+                    <a href="#" class="user-nav"><i class="far fa-user"></i> Log In / Register</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Contact Info & Map -->
+        <section class="contact-top">
+            <div class="info-col">
+                <span class="overline">CONTACT INFO</span>
+                <h1>Get in touch</h1>
+                
+                <div class="contact-item">
+                    <i class="far fa-envelope"></i>
+                    <div>
+                        <span>Talk to us:</span>
+                        <p>hello@createx.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <div>
+                        <span>Call us:</span>
+                        <p>(405) 555-0128</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <span>Address:</span>
+                        <p>2464 Royal Ln. Mesa, New Jersey 45463, USA</p>
+                    </div>
+                </div>
+
+                <div class="follow-us">
+                    <h5>FOLLOW US:</h5>
+                    <div class="social-icons">
+                        <i class="fab fa-facebook-f"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-youtube"></i>
+                        <i class="fab fa-telegram-plane"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-linkedin-in"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="map-col">
+                <img src="./map.jpg" alt="Map Location">
+            </div>
+        </section>
+
+        <!-- Drop us a line Form -->
+        <section class="form-section">
+            <div class="illustration-col">
+                <img src="./syt.png" alt="Illustration">
+            </div>
+            <div class="form-col">
+                <span class="overline">ANY QUESTIONS?</span>
+                <h1>Drop us a line</h1>
+                
+                <form class="form-grid">
+                    <div class="form-group">
+                        <label>First Name*</label>
+                        <input type="text" placeholder="Your first name">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name*</label>
+                        <input type="text" placeholder="Your last name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email*</label>
+                        <input type="email" placeholder="Your working email">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" placeholder="Your phone number">
+                    </div>
+                    <div class="form-group full">
+                        <label>Message*</label>
+                        <textarea placeholder="Your message"></textarea>
+                    </div>
+                </form>
+
+                <div class="form-footer">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="agree">
+                        <label for="agree">I agree to receive communications from Createx Online School</label>
+                    </div>
+                    <button class="btn-send">Send message</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">CREATE<span>X</span></a>
+                    <p class="footer-desc">Createx Online School is a leader in online studying. We have lots of courses and programs from the main market experts. We provide relevant approaches to online learning, internships and employment in the largest companies in the country.</p>
+                    <div class="footer-socials">
+                        <i class="fab fa-facebook-f"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-youtube"></i>
+                        <i class="fab fa-telegram-plane"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-linkedin-in"></i>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>SITE MAP</h4>
+                    <ul class="footer-links">
+                        <li>About Us</li>
+                        <li>Courses</li>
+                        <li>Events</li>
+                        <li>Blog</li>
+                        <li>Contacts</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>COURSES</h4>
+                    <ul class="footer-links">
+                        <li>Marketing</li>
+                        <li>Management</li>
+                        <li>HR & Recruiting</li>
+                        <li>Design</li>
+                        <li>Development</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>CONTACT US</h4>
+                    <ul class="footer-links" style="opacity: 1;">
+                        <li style="display: flex; gap: 8px;"><i class="fas fa-phone" style="color: var(--primary-orange);"></i> (405) 555-0128</li>
+                        <li style="display: flex; gap: 8px;"><i class="far fa-envelope" style="color: var(--primary-orange);"></i> hello@createx.com</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>SIGN UP TO OUR NEWSLETTER</h4>
+                    <div class="newsletter-field">
+                        <input type="text" placeholder="Email address">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <p style="font-size: 10px; opacity: 0.5; margin-top: 12px;">*Subscribe to our newsletter to receive communications and early updates from Createx SEO Agency.</p>
+                </div>
+            </div>
+            <div class="bottom-bar">
+                <span>© All rights reserved. Made with ❤️ by Createx Studio</span>
+                <span>GO TO TOP</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

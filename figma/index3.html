@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Detail - Createx</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+    --primary-orange: #FF5A30;
+    --text-dark: #1E212C;
+    --text-muted: #787A80;
+    --peach-bg: #FEE0D7;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    margin: 0;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    padding: 20px 0;
+    background: var(--peach-bg);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 24px;
+}
+
+.logo span { color: var(--primary-orange); }
+
+.nav a {
+    margin-right: 30px;
+    text-decoration: none;
+    color: #424551;
+    font-weight: 700;
+}
+
+.nav a.active { color: var(--primary-orange); }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Hero Section */
+.hero-peach {
+    background: var(--peach-bg);
+    padding: 80px 0 140px 0;
+    text-align: center;
+}
+
+.label-course {
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--primary-orange);
+}
+
+h1 {
+    font-size: 46px;
+    margin-top: 10px;
+    line-height: 1.2;
+}
+
+/* Main Content Card */
+.course-detail-card {
+    background: #fff;
+    display: flex;
+    border-radius: 4px;
+    margin-top: -80px; /* This creates the overlap seen in image_b46fdc.png */
+    box-shadow: 0 80px 80px -20px rgba(154, 156, 165, 0.08);
+    position: relative;
+    z-index: 10;
+}
+
+.course-main {
+    flex: 2;
+    padding: 60px;
+}
+
+.course-sidebar {
+    flex: 1;
+    padding: 60px;
+    border-left: 1px solid #E5E8ED;
+}
+
+h2 { font-size: 28px; margin-bottom: 24px; }
+
+.check-list {
+    list-style: none;
+    padding: 0;
+}
+
+.check-list li {
+    padding-left: 30px;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.check-list li::before {
+    content: "\f00c"; /* FontAwesome Check */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    color: var(--primary-orange);
+}
+
+/* Sidebar Details */
+.sidebar-item { margin-bottom: 32px; }
+
+.sidebar-label {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-orange);
+    margin: 8px 0;
+}
+
+.sidebar-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 32px;
+    border-radius: 4px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-orange {
+    background: var(--primary-orange);
+    color: #fff;
+}
+
+.btn-full-orange {
+    background: var(--primary-orange);
+    color: #fff;
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+}
+/* Tutor Profile */
+.tutor-flex {
+    display: flex;
+    gap: 80px;
+    padding: 100px 0;
+}
+
+.tutor-image {
+    flex: 1;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.tutor-bio { flex: 1.5; }
+
+.tutor-stats {
+    display: flex;
+    gap: 20px;
+    color: var(--primary-orange);
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+/* Learning Process */
+.process-horizontal {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 60px;
+    position: relative;
+}
+
+.process-step {
+    flex: 1;
+    padding: 0 20px;
+    position: relative;
+}
+
+.step-num {
+    font-size: 46px;
+    font-weight: 900;
+    color: #D7DADD;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.process-step.active .step-num {
+    color: var(--primary-orange);
+    position: relative;
+    z-index: 1;
+}
+
+.process-step.active::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 90, 48, 0.1);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+/* Discount Banner */
+.discount-banner {
+    background-color: #FEE0D7;
+    padding: 60px 0;
+}
+
+.discount-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.discount-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.countdown { display: flex; gap: 20px; }
+
+.time-box { text-align: center; }
+.time-box span { font-size: 24px; font-weight: 700; display: block; }
+.time-box label { font-size: 12px; color: var(--text-muted); }
+
+.discount-form {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+}
+
+.form-group { flex: 1; }
+.form-group label { display: block; margin-bottom: 8px; font-size: 14px; }
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D7DADD;
+    border-radius: 4px;
+}
+:root {
+  --primary: #FF5A30;
+  --dark: #1E212C;
+  --text: #424551;
+  --gray: #787A80;
+}
+
+.main-wrapper {
+  font-family: 'Lato', sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1230px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.label {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--dark);
+  text-transform: uppercase;
+  display: block;
+}
+
+h2 {
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--dark);
+  margin: 8px 0 40px;
+}
+
+/* Benefit Section */
+.benefit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 60px;
+  padding: 80px 0;
+}
+
+.benefit-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.check-icon::before {
+  content: '✓';
+  color: var(--primary);
+  font-weight: bold;
+  border: 1.5px solid var(--primary);
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* Program Section */
+.program-section {
+  padding: 80px 0;
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.acc-item {
+  margin-bottom: 24px;
+}
+
+.acc-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.lesson-num {
+  color: var(--primary);
+  margin-right: 8px;
+}
+
+.toggle-icon::before {
+  content: '+';
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: 300;
+}
+
+.acc-item.active .toggle-icon::before {
+  content: '−';
+}
+
+.acc-content {
+  padding-left: 32px;
+  margin-top: 12px;
+  color: var(--gray);
+  font-size: 14px;
+  max-width: 500px;
+}
+
+.illustration img {
+  width: 100%;
+  max-width: 500px;
+}
+/* Testimonials Styling */
+.testimonials-section {
+    background-color: #F4F5F7;
+    padding: 100px 0;
+    position: relative;
+}
+
+.testimonial-slider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin: 60px 0 40px;
+}
+
+.testimonial-card {
+    background: #fff;
+    padding: 64px 100px;
+    max-width: 1000px;
+    box-shadow: 0 80px 80px -20px rgba(154, 156, 165, 0.08);
+    display: flex;
+    gap: 30px;
+    text-align: left;
+    border-radius: 4px;
+}
+
+.quote-icon {
+    color: var(--primary-orange);
+    font-size: 28px;
+    opacity: 0.6;
+}
+
+.quote-text {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #424551;
+    margin-bottom: 24px;
+}
+
+.student-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.student-name {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.student-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* Slider Controls */
+.slider-arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider-arrow.active {
+    background: var(--primary-orange);
+    color: #fff;
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.dot {
+    width: 30px;
+    height: 3px;
+    background: #B3B7BC;
+    border-radius: 2px;
+}
+
+.dot.active { background: #424551; }
+
+/* Registration Section Styling */
+.registration-section {
+    padding: 100px 0;
+}
+
+.registration-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.registration-image img {
+    width: 100%;
+}
+
+.overline-dark {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.registration-form .form-group {
+    margin-bottom: 24px;
+}
+
+.registration-form input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #D7DADD;
+    border-radius: 4px;
+    margin-top: 8px;
+}
+/* Related Courses Styling */
+.section-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+}
+
+.course-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.course-card-alt {
+    display: flex;
+    border: 1px solid #E5E8ED;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.course-card-alt:hover {
+    box-shadow: 0 80px 80px -20px rgba(154, 156, 165, 0.08);
+}
+
+.card-img-box {
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0;
+}
+
+.card-content-alt {
+    padding: 32px;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge-marketing { background: #03CEA4; }
+.badge-management { background: #5A87FC; }
+
+.price-line span {
+    color: #FF5A30;
+    font-weight: 700;
+}
+
+.cta-footer-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 80px;
+}
+
+/* Footer Styling */
+.footer-dark {
+    background: #1E212C;
+    color: #fff;
+    padding: 80px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 2fr;
+    gap: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 60px;
+}
+
+.logo-light {
+    font-weight: 900;
+    font-size: 28px;
+    margin-bottom: 24px;
+}
+
+.footer-col h4 {
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.footer-col ul { list-style: none; padding: 0; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col ul a { color: rgba(255,255,255,0.6); text-decoration: none; transition: 0.2s; }
+.footer-col ul a:hover { color: #fff; }
+
+.newsletter-input {
+    display: flex;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.newsletter-input input {
+    background: transparent;
+    border: none;
+    padding: 10px;
+    color: #fff;
+    flex: 1;
+}
+
+.newsletter-input button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 0 15px;
+    cursor: pointer;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+}
+
+.bottom-flex {
+    display: flex;
+    justify-content: space-between;
+}
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="container nav-container">
+            <div class="logo">CREATE<span>X</span></div>
+            <nav class="nav">
+                <a href="#">About Us</a>
+                <a href="#" class="active">Courses</a>
+                <a href="#">Events</a>
+                <a href="#">Blog</a>
+                <a href="#">Contacts</a>
+            </nav>
+            <div class="header-right">
+                <button class="btn btn-orange">Get consultation</button>
+                <div class="user-access">
+                    <i class="far fa-user"></i>
+                    <span>Log in / Register</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-peach">
+        <div class="container">
+            <div class="hero-content">
+                <span class="label-course">COURSE</span>
+                <h1>User Experience. Principles of Human-Centered Design</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <main class="container">
+        <div class="course-detail-card">
+            
+            <!-- Left Side: Main Info -->
+            <div class="course-main">
+                <section class="about-course">
+                    <h2>About the course</h2>
+                    <p>Bibendum vulputate adipiscing venenatis at est, a eu tincidunt. Leo aenean congue in sagittis, felis maecenas amet varius at. Pellentesque euismod in faucibus at elementum. Tellus maecenas libero est tempus sit cras at malesuada diam. Consequat senectus dictumst non hac dignissim montes, pretium, egestas molestie. Sed magna aliquet ornare nibh vel lectus diam eget pretium. Lorem risus nunc tincidunt tortor, mi nulla pellentesque</p>
+                </section>
+
+                <section class="learning-outcomes">
+                    <h2>You will learn:</h2>
+                    <ul class="check-list">
+                        <li>A fermentum in morbi pretium aliquam adipiscing donec tempus.</li>
+                        <li>Vulputate placerat amet pulvinar lorem nisl.</li>
+                        <li>Consequat feugiat habitant gravida quisque elit bibendum id adipiscing sed.</li>
+                        <li>Etiam duis lobortis in fames ultrices commodo nibh.</li>
+                        <li>Fringilla in nec risus congue venenatis pretium posuere nec.</li>
+                        <li>Cursus eu pretium, vulputate tempus quam massa sed at.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Right Side: Sidebar -->
+            <aside class="course-sidebar">
+                <div class="sidebar-item">
+                    <span class="sidebar-label">DATES</span>
+                    <p class="sidebar-value">Sept 7 – Nov 2</p>
+                    <p class="sidebar-desc">Metus turpis sit lorem lacus, in elit tellus lacus.</p>
+                </div>
+
+                <div class="sidebar-item">
+                    <span class="sidebar-label">DURATION</span>
+                    <p class="sidebar-value">2 months – 8 lessons</p>
+                    <p class="sidebar-desc">Rhoncus pellentesque auctor auctor orci vulputate faucibus quis ut.</p>
+                </div>
+
+                <div class="sidebar-item">
+                    <span class="sidebar-label">PRICE</span>
+                    <p class="sidebar-value">$120 per month</p>
+                    <p class="sidebar-desc">Nulla sem adipiscing adipiscing felis fringilla. Adispscing mauris quam ac elit tristique dis.</p>
+                </div>
+
+                <button class="btn btn-full-orange">Join the course</button>
+            </aside>
+        </div>
+    </main>
+    <!-- Tutor Profile Section -->
+<section class="tutor-profile">
+    <div class="container tutor-flex">
+        <div class="tutor-image bg-yellow">
+            <img src="./curator-image.png" alt="Cody Fisher">
+        </div>
+        <div class="tutor-bio">
+            <p class="overline">COURSE CURATOR</p>
+            <h2>Cody Fisher</h2>
+            <p class="job-title">Senior UX designer in IT Product Company</p>
+            
+            <div class="tutor-stats">
+                <span><i class="far fa-star"></i> 4.9 rate</span>
+                <span><i class="far fa-play-circle"></i> 4 courses</span>
+                <span><i class="far fa-user"></i> 350 students</span>
+            </div>
+
+            <p class="bio-text">
+                Mattis adipiscing aliquam eu proin metus a iaculis faucibus. Tempus curabitur venenatis, vulputate venenatis fermentum ante. Nisl, amet id semper semper quis commodo, consequat. Massa rhoncus sit morbi odio. Sit maecenas nibh consectetuer vel diam.
+            </p>
+
+            <div class="social-links-tutor">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-behance"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Learning Process Section -->
+<section class="learning-process">
+    <div class="container text-center">
+        <p class="overline">MAIN STEPS</p>
+        <h2>Online learning process</h2>
+        
+        <div class="process-horizontal">
+            <div class="process-step">
+                <span class="step-num">01</span>
+                <h4>Watching online video lectures</h4>
+                <p>Culpa nostrud commodo ea consequat aliquip reprehenderit. Veniam velit nostrud aliquip sunt.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-num">02</span>
+                <h4>Passing test</h4>
+                <p>Anim reprehenderit sint voluptate exercitation adipisicing laborum adipisicing. Minim ad tempor est ea.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-num">03</span>
+                <h4>Curator’s feedback</h4>
+                <p>Adipisicing esse aliqua aliquip qui amet. Aute eiusmod dolore dolore et ad et veniam ad deserunt.</p>
+            </div>
+            <div class="process-step active">
+                <span class="step-num">04</span>
+                <h4>Corrections if needed</h4>
+                <p>Sit veniam aute dolore adipisicing nulla sit culpa. Minim mollit voluptate ullamco proident ea ad.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Discount Banner Section -->
+<section class="discount-banner">
+    <div class="container discount-container">
+        <div class="discount-header">
+            <h3>20% discount for early birds!</h3>
+            <div class="countdown">
+                <div class="time-box"><span>06</span><label>Days</label></div>
+                <div class="time-box"><span>18</span><label>Hours</label></div>
+                <div class="time-box"><span>24</span><label>Mins</label></div>
+                <div class="time-box"><span>12</span><label>Sec</label></div>
+            </div>
+        </div>
+        <form class="discount-form">
+            <div class="form-group">
+                <label>Full name</label>
+                <input type="text" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="Your working email">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" placeholder="Your phone number">
+            </div>
+            <button type="submit" class="btn btn-orange">Join the course</button>
+        </form>
+    </div>
+</section>
+<div class="main-wrapper">
+    <!-- Section 1: Who will benefit -->
+    <section class="benefit-section">
+      <div class="container benefit-grid">
+        <div class="benefit-title">
+          <span class="label">FOR WHOM?</span>
+          <h2>Who will benefit from the course:</h2>
+        </div>
+        <div class="benefit-list">
+          <div class="benefit-item">
+            <span class="check-icon"></span>
+            <p>Specialists with more than 1 year of active work experience</p>
+          </div>
+          <div class="benefit-item">
+            <span class="check-icon"></span>
+            <p>Mobile app designers who want to improve their skills in solving business problems, creating and testing human-centered interfaces</p>
+          </div>
+          <div class="benefit-item">
+            <span class="check-icon"></span>
+            <p>Professional designers who want to feel more confident in UX</p>
+          </div>
+          <div class="benefit-item">
+            <span class="check-icon"></span>
+            <p>Specialists who would like to structure their knowledge, fill in the gaps</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Section 2: Course Program -->
+    <section class="program-section">
+      <div class="container">
+        <span class="label">COURSE PROGRAM</span>
+        <h2>What will you learn</h2>
+        
+        <div class="program-grid">
+          <div class="accordion">
+            <!-- Item 1 (Active) -->
+            <div class="acc-item active">
+              <div class="acc-header">
+                <span class="toggle-icon"></span>
+                <p><span class="lesson-num">Lesson 1.</span> Aliquet lectus urna viverra in odio.</p>
+              </div>
+              <div class="acc-content">
+                <p>Nulla amet, sagittis potenti rhoncus sit. Elit lectus nec pulvinar aliquet donec enim, ornare. Lacus facilisi curabitur turpis varius mauris. Nisi, tempus risus, odio mi suscipit sed. Curabitur faucibus porttitor quis sem lacus, arcu feugiat facilisis. Commodo nunc orci vitae accumsan id.</p>
+              </div>
+            </div>
+  
+            <!-- Items 2-8 (Collapsed) -->
+            <div class="acc-item">
+              <div class="acc-header">
+                <span class="toggle-icon"></span>
+                <p><span class="lesson-num">Lesson 2.</span> Orci commodo, viverra orci mollis ut euismod.</p>
+              </div>
+            </div>
+            <!-- Repeat for 3 through 8 -->
+            <div class="acc-item">
+              <div class="acc-header">
+                <span class="toggle-icon"></span>
+                <p><span class="lesson-num">Lesson 8.</span> Neque, cursus sapien nullam id.</p>
+              </div>
+            </div>
+          </div>
+  
+          <div class="illustration">
+            <!-- Placeholder for the character illustration seen in image_b2f474.png -->
+            <img src="./yjc.png" alt="Learning illustration">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container text-center">
+        <p class="overline">TESTIMONIALS</p>
+        <h2>What our students say</h2>
+        
+        <div class="testimonial-slider">
+            <button class="slider-arrow prev"><i class="fas fa-arrow-left"></i></button>
+            
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <div class="testimonial-content">
+                    <p class="quote-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Justo, amet lectus quam viverra mus lobortis fermentum amet, eu. Pulvinar eu sed purus facilisi. Vitae id turpis tempus ornare turpis quis non. Congue tortor in euismod vulputate etiam eros. Pulvinar neque pharetra arcu diam maecenas diam integer in.
+                    </p>
+                    <div class="student-info">
+                        <img src="./eleanor.png" alt="Eleanor Pena" class="avatar">
+                        <div class="student-details">
+                            <p class="student-name">Eleanor Pena</p>
+                            <p class="student-meta">Position, Course</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="slider-arrow next active"><i class="fas fa-arrow-right"></i></button>
+        </div>
+        
+        <div class="slider-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+</section>
+
+<!-- Final Registration Section -->
+<section class="registration-section">
+    <div class="container">
+        <div class="registration-grid">
+            <div class="registration-image">
+                <img src="./qwerty.png" alt="Online learning illustration">
+            </div>
+            
+            <div class="registration-form-box">
+                <p class="overline-dark">LEAVE A REQUEST NOW AND GET 20% OFF!</p>
+                <h2>Register for the course</h2>
+                
+                <form class="registration-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Your working email">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" placeholder="Your phone number">
+                    </div>
+                    <button type="submit" class="btn btn-orange btn-full">Join the course</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Related Courses Section -->
+<section class="related-courses">
+    <div class="container">
+        <div class="section-header-flex">
+            <div class="section-title">
+                <p class="overline">CHECK OTHER COURSES</p>
+                <h2>You may also like</h2>
+            </div>
+            <div class="slider-arrows">
+                <button class="arrow-btn"><i class="fas fa-arrow-left"></i></button>
+                <button class="arrow-btn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="course-cards-grid">
+            <!-- Course 1 -->
+            <div class="course-card-alt">
+                <div class="card-img-box bg-yellow">
+                    <img src="./6.png" alt="Jerome Bell">
+                </div>
+                <div class="card-content-alt">
+                    <span class="badge badge-marketing">Marketing</span>
+                    <h4>The Ultimate Google Ads Training Course</h4>
+                    <p class="price-line"><span>$100</span> | by Jerome Bell</p>
+                </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="course-card-alt">
+                <div class="card-img-box bg-yellow">
+                    <img src="./3.png" alt="Marvin McKinney">
+                </div>
+                <div class="card-content-alt">
+                    <span class="badge badge-management">Management</span>
+                    <h4>Product Management Fundamentals</h4>
+                    <p class="price-line"><span>$480</span> | by Marvin McKinney</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-footer-box">
+            <h3>Do you want more courses?</h3>
+            <a href="#" class="btn btn-orange">View all courses</a>
+        </div>
+    </div>
+</section>
+
+<!-- Main Footer -->
+<footer class="footer-dark">
+    <div class="container footer-grid">
+        <div class="footer-col-brand">
+            <div class="logo-light">CREATE<span>X</span></div>
+            <p class="footer-desc">Createx Online School is a leader in online studying. We have lots of courses and programs from the main market experts.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>SITE MAP</h4>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">Events</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contacts</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>COURSES</h4>
+            <ul>
+                <li><a href="#">Marketing</a></li>
+                <li><a href="#">Management</a></li>
+                <li><a href="#">HR & Recruiting</a></li>
+                <li><a href="#">Design</a></li>
+                <li><a href="#">Development</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>CONTACT US</h4>
+            <p><i class="fas fa-phone-alt"></i> (405) 555-0128</p>
+            <p><i class="far fa-envelope"></i> hello@createx.com</p>
+        </div>
+
+        <div class="footer-col-news">
+            <h4>SIGN UP TO OUR NEWSLETTER</h4>
+            <div class="newsletter-input">
+                <input type="email" placeholder="Email address">
+                <button><i class="fas fa-arrow-right"></i></button>
+            </div>
+            <p class="newsletter-disclaimer">*Subscribe to our newsletter to receive communications and early updates from Createx SEO Agency.</p>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>© All rights reserved. Made with <i class="far fa-heart"></i> by Createx Studio</p>
+            <a href="#top" class="go-top">GO TO TOP</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

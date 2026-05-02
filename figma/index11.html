@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Createx Sign In - Functional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #FF5A30;
+            --orange-gradient: linear-gradient(55.95deg, #FF3F3A 0%, #F75E05 100%);
+            --dark-blue: #1E212C;
+            --gray-text: #787A80;
+            --light-gray-text: #9A9CA5;
+            --border-color: #D7DADD;
+        }
+
+        body {
+            background-color: #1e212c80; /* Backdrop */
+            font-family: 'Lato', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .modal-card {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 486px;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0px 80px 80px -20px rgba(154, 156, 165, 0.08);
+            text-align: center;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 20px;
+            color: #424551;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .modal-body { padding: 48px 48px 32px; }
+        h2 { font-size: 28px; font-weight: 900; color: var(--dark-blue); margin: 0 0 24px; }
+        .subtitle { font-size: 14px; color: var(--gray-text); margin-bottom: 24px; }
+
+        .form-group { text-align: left; margin-bottom: 20px; }
+        label { display: block; font-size: 14px; color: #424551; margin-bottom: 8px; }
+        
+        .input-wrapper { position: relative; }
+        input[type="email"], input[type="password"], input[type="text"] {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-text);
+            cursor: pointer;
+        }
+
+        .form-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .checkbox-group { display: flex; align-items: center; gap: 8px; }
+        .forgot-link { color: var(--primary-orange); text-decoration: none; }
+
+        .btn-signin {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 4px;
+            background: var(--orange-gradient);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 24px;
+        }
+
+        .signup-text { font-size: 14px; color: #424551; }
+        .signup-text a { color: var(--primary-orange); text-decoration: none; }
+
+        .modal-footer { border-top: 1px solid #E5E8ED; padding: 24px 48px; }
+        .social-links { display: flex; justify-content: center; gap: 24px; margin-top: 16px; }
+        .social-links a { color: #9A9CA5; font-size: 18px; text-decoration: none; }
+        .social-links a.active-social { color: var(--primary-orange); }
+    </style>
+</head>
+<body>
+
+<div class="modal-card">
+    <button class="close-btn" onclick="console.log('Close clicked')"><i class="fas fa-times"></i></button>
+    
+    <div class="modal-body">
+        <h2>Sign in</h2>
+        <p class="subtitle">Sign in to your account using email and password provided during registration.</p>
+        
+        <form id="signInForm">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Your working email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" placeholder="Your password" required>
+                    <i class="far fa-eye toggle-password" id="eyeIcon"></i>
+                </div>
+            </div>
+
+            <div class="form-controls">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="keep-signed">
+                    <label for="keep-signed">Keep me signed in</label>
+                </div>
+                <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn-signin">Sign in</button>
+            <p class="signup-text">Don't have an account? <a href="#">Sign up</a></p>
+        </form>
+    </div>
+
+    <div class="modal-footer">
+        <p style="font-size: 14px; color: var(--gray-text); margin: 0;">Or sign in with</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-google"></i></a>
+            <a href="#" class="active-social"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Toggle Password Visibility
+    const togglePassword = document.querySelector('#eyeIcon');
+    const passwordField = document.querySelector('#password');
+
+    togglePassword.addEventListener('click', function () {
+        // Toggle the type attribute
+        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordField.setAttribute('type', type);
+        
+        // Toggle the eye icon
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+    });
+
+    // 2. Form Submission Handling
+    const signInForm = document.querySelector('#signInForm');
+
+    signInForm.addEventListener('submit', function (e) {
+        e.preventDefault(); // Prevent page reload
+        
+        const email = document.querySelector('#email').value;
+        const password = document.querySelector('#password').value;
+        const remember = document.querySelector('#keep-signed').checked;
+
+        // Functional logic placeholder
+        console.log("Attempting Login...");
+        console.table({ email, password, remember });
+
+        alert(`Login attempted for: ${email}`);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Createx Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #FF5A30;
+            --orange-gradient: linear-gradient(55.95deg, #FF3F3A 0%, #F75E05 100%);
+            --dark-blue: #1E212C;
+            --gray-text: #787A80;
+            --light-gray-text: #9A9CA5;
+            --border-color: #D7DADD;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(30, 33, 44, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-card {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 486px;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0px 80px 80px -20px rgba(154, 156, 165, 0.1);
+            text-align: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .close-btn {
+            position: absolute;
+            top: 24px; right: 24px;
+            font-size: 20px; color: #424551;
+            cursor: pointer; background: none; border: none;
+        }
+
+        .modal-body { padding: 48px 48px 32px; }
+        h2 { font-size: 28px; font-weight: 900; color: var(--dark-blue); margin: 0 0 24px; }
+        .subtitle { font-size: 14px; color: var(--gray-text); line-height: 1.5; margin-bottom: 24px; }
+
+        .form-group { text-align: left; margin-bottom: 20px; position: relative; }
+        label { display: block; font-size: 14px; color: #424551; margin-bottom: 8px; }
+        
+        input {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background: #fff;
+        }
+
+        .input-wrapper { position: relative; }
+        .toggle-password {
+            position: absolute;
+            right: 16px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-text);
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 14px; color: #424551; margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .btn-signup {
+            width: 100%; padding: 16px; border: none; border-radius: 4px;
+            background: var(--orange-gradient); color: #fff;
+            font-weight: 700; font-size: 16px; cursor: pointer;
+            margin-bottom: 24px;
+        }
+
+        .footer-link-text { font-size: 14px; color: #424551; }
+        .footer-link-text span { color: var(--primary-orange); cursor: pointer; font-weight: 700; }
+
+        .modal-footer { border-top: 1px solid #E5E8ED; padding: 24px 48px; }
+        .social-links { display: flex; justify-content: center; gap: 24px; margin-top: 16px; }
+        .social-links a { color: #9A9CA5; font-size: 18px; text-decoration: none; }
+        .social-links .fa-twitter { color: var(--primary-orange); } /* Match active state in image */
+    </style>
+</head>
+<body>
+
+<div class="modal-overlay" id="signUpModal">
+    <div class="modal-card">
+        <button class="close-btn" id="closeModal"><i class="fas fa-times"></i></button>
+        
+        <div class="modal-body">
+            <h2>Sign up</h2>
+            <p class="subtitle">Registration takes less than a minute but gives you full control over your studying.</p>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Your working email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="regPass" placeholder="............" required>
+                        <i class="far fa-eye toggle-password" onclick="toggleVisibility('regPass', this)"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPass" placeholder="............" required>
+                        <i class="far fa-eye toggle-password" onclick="toggleVisibility('confirmPass', this)"></i>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="remember" checked>
+                    <label for="remember">Remember me</label>
+                </div>
+
+                <button type="submit" class="btn-signup">Sign up</button>
+                
+                <p class="footer-link-text">Already have an account? <span>Sign in</span></p>
+            </form>
+        </div>
+
+        <div class="modal-footer">
+            <p style="font-size: 14px; color: var(--gray-text); margin: 0;">Or sign in with</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-google"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Toggle Password Visibility Logic
+    function toggleVisibility(inputId, icon) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            input.type = "password";
+            icon.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    }
+
+    // 2. Form Logic & Validation
+    const form = document.getElementById('registrationForm');
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const pass = document.getElementById('regPass').value;
+        const confirm = document.getElementById('confirmPass').value;
+
+        if (pass !== confirm) {
+            alert("Passwords do not match!");
+            return;
+        }
+
+        console.log("Form Submitted Successfully");
+        alert("Registration Successful!");
+    });
+
+    // 3. Modal Close Logic
+    document.getElementById('closeModal').addEventListener('click', () => {
+        document.getElementById('signUpModal').style.display = 'none';
+    });
+</script>
+
+</body>
+</html>

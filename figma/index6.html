@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - Formation of organizational structure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF5A30;
+            --dark: #1E212C;
+            --gray: #787A80;
+            --light-gray: #9A9CA5;
+            --border: #E5E8ED;
+            --footer-bg: #1E212C;
+        }
+
+        body { font-family: 'Lato', sans-serif; margin: 0; color: var(--dark); overflow-x: hidden; }
+        .container { max-width: 1230px; margin: 0 auto; padding: 0 15px; }
+
+        /* --- 1. Leave a Request Section --- */
+        .request-section { padding: 100px 0; background: #fff; }
+        .request-flex { display: flex; align-items: center; justify-content: space-between; gap: 60px; }
+        .request-form { flex: 1; max-width: 495px; }
+        .overline { font-weight: 700; font-size: 16px; margin-bottom: 8px; display: block; }
+        h2 { font-size: 46px; font-weight: 900; margin: 0 0 40px; }
+        
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: block; font-size: 14px; margin-bottom: 8px; color: #424551; }
+        .form-group input { 
+            width: 100%; padding: 13px 16px; border: 1px solid #D7DADD; border-radius: 4px; outline: none; 
+        }
+        .btn-large { 
+            width: 100%; background: var(--primary); color: #fff; border: none; padding: 16px; 
+            border-radius: 4px; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 16px;
+        }
+        .form-note { font-size: 14px; color: #424551; margin-top: 20px; display: block; }
+
+        /* --- 2. Carousel Section --- */
+        .carousel-section { background: #F4F7F9; padding: 100px 0; position: relative; }
+        .carousel-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+        .carousel-nav { display: flex; gap: 12px; }
+        .nav-btn { 
+            width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: 0.3s; color: #424551; 
+        }
+        .nav-btn:hover { background: var(--primary); color: #fff; }
+
+        .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .event-card { background: #fff; border-radius: 4px; padding: 24px; border: 1px solid var(--border); }
+        .card-date { color: var(--primary); font-weight: 900; font-size: 20px; margin-bottom: 4px; }
+        .card-time { color: var(--gray); font-size: 14px; margin-bottom: 20px; }
+        .event-card h4 { font-size: 18px; font-weight: 700; margin: 0 0 12px; min-height: 54px; }
+        .card-type { color: var(--gray); font-size: 14px; margin-bottom: 24px; }
+        .btn-card { 
+            width: 100%; border: 1px solid var(--primary); color: var(--primary); background: transparent; 
+            padding: 10px; border-radius: 4px; font-weight: 700; cursor: pointer;
+        }
+
+        .cta-footer { text-align: center; margin-top: 80px; display: flex; align-items: center; justify-content: center; gap: 40px; }
+        .cta-footer h3 { font-size: 28px; font-weight: 900; margin: 0; }
+        .btn-orange { background: var(--primary); color: #fff; padding: 16px 40px; border-radius: 4px; font-weight: 700; border: none; text-decoration: none; }
+
+        /* --- 3. Full Footer --- */
+        footer { background: var(--footer-bg); color: #fff; padding: 80px 0 20px; font-size: 14px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr 2fr; gap: 40px; margin-bottom: 60px; }
+        .footer-logo { font-size: 24px; font-weight: 900; margin-bottom: 24px; }
+        .footer-logo span { color: var(--primary); }
+        .footer-desc { color: rgba(255,255,255,0.6); margin-bottom: 30px; line-height: 1.5; }
+        .socials { display: flex; gap: 20px; font-size: 20px; }
+        .socials i { opacity: 0.6; cursor: pointer; transition: 0.3s; }
+        .socials i:hover { opacity: 1; color: var(--primary); }
+
+        .footer-col h4 { font-size: 16px; font-weight: 700; margin-bottom: 20px; letter-spacing: 1px; text-transform: uppercase; }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 12px; opacity: 0.6; cursor: pointer; }
+        .footer-links li:hover { opacity: 1; }
+
+        .newsletter-input { 
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); 
+            padding: 12px; border-radius: 4px; width: 100%; color: #fff; margin-bottom: 12px;
+        }
+        .bottom-bar { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; font-size: 12px; opacity: 0.6; }
+        :root {
+            --primary-orange: #FF5A30;
+            --dark-text: #1E212C;
+            --gray-text: #787A80;
+            --light-gray: #9A9CA5;
+            --border-color: #E5E8ED;
+        }
+
+        body { font-family: 'Lato', sans-serif; margin: 0; color: var(--dark-text); line-height: 1.6; }
+        .container { max-width: 1230px; margin: 0 auto; padding: 0 15px; position: relative; }
+
+        /* --- Header Section --- */
+        .hero-section { background: rgba(255, 90, 48, 0.05); padding: 80px 0 120px; text-align: center; }
+        .event-label { color: var(--primary-orange); font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+        .hero-title { font-size: 46px; font-weight: 900; max-width: 800px; margin: 15px auto; }
+
+        /* --- Content Layout --- */
+        .main-layout { display: flex; gap: 100px; margin-top: -60px; padding-bottom: 80px; }
+        .content-area { flex: 1; }
+        
+        /* Sidebar Card */
+        .sidebar-card { 
+            width: 390px; background: #fff; padding: 40px; border-radius: 4px; 
+            box-shadow: 0 80px 80px -20px rgba(154, 156, 165, 0.16);
+            height: fit-content; position: sticky; top: 40px;
+        }
+        .sidebar-label { font-weight: 700; font-size: 12px; color: var(--dark-text); text-transform: uppercase; margin-bottom: 8px; }
+        .sidebar-value { color: var(--primary-orange); font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+        .sidebar-subtext { color: var(--light-gray); font-size: 14px; margin-bottom: 24px; }
+        .btn-join { width: 100%; background: var(--primary-orange); color: #fff; border: none; padding: 16px; border-radius: 4px; font-weight: 700; cursor: pointer; }
+        .fb-link { display: block; color: var(--primary-orange); text-decoration: none; font-weight: 700; margin-bottom: 24px; font-size: 14px; }
+
+        /* --- Talk About Section --- */
+        .section-title { font-size: 32px; font-weight: 900; margin-bottom: 40px; }
+        .theme-item { margin-bottom: 24px; }
+        .theme-header { display: flex; align-items: center; gap: 15px; font-weight: 700; font-size: 18px; cursor: pointer; }
+        .theme-header span { color: var(--primary-orange); }
+        .theme-body { padding-left: 33px; color: var(--gray-text); font-size: 14px; margin-top: 10px; }
+
+        /* --- Speaker Section --- */
+        .speaker-section { display: flex; align-items: center; gap: 80px; padding: 80px 0; }
+        .speaker-img-box { position: relative; width: 400px; height: 400px; background: #FFCF2D; border-radius: 4px; overflow: hidden; }
+        .speaker-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .speaker-info h3 { font-size: 32px; font-weight: 900; margin: 0; }
+        .speaker-pos { color: var(--gray-text); margin-bottom: 24px; }
+        .speaker-desc { color: var(--gray-text); margin-bottom: 30px; font-size: 16px; }
+        .social-links { display: flex; gap: 20px; color: var(--gray-text); font-size: 20px; }
+        .social-links i:hover { color: var(--primary-orange); cursor: pointer; }
+
+        /* --- Benefits Section --- */
+        .benefit-item { display: flex; gap: 15px; margin-bottom: 15px; font-size: 16px; }
+        .benefit-item i { color: var(--primary-orange); margin-top: 5px; }
+
+        /* --- Footer CTA --- */
+        .newsletter-box { background: #FEDBD2; border-radius: 4px; padding: 60px; display: flex; align-items: center; gap: 40px; margin-top: 80px; }
+        .newsletter-text h2 { font-size: 28px; font-weight: 900; margin-bottom: 20px; }
+        .input-group { display: flex; gap: 0; }
+        .input-group input { padding: 12px 20px; border: 1px solid #D7DADD; border-radius: 4px 0 0 4px; flex: 1; min-width: 300px; }
+        .btn-sub { background: var(--primary-orange); color: white; border: none; padding: 12px 30px; border-radius: 0 4px 4px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Header -->
+    <header class="hero-section">
+        <div class="container">
+            <span class="event-label">Online Lecture</span>
+            <h1 class="hero-title">Formation of the organizational structure of the company in the face of uncertainty</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-layout">
+            <!-- Left Side Content -->
+            <div class="content-area">
+                <h2 class="section-title">We will talk about:</h2>
+                
+                <div class="theme-item">
+                    <div class="theme-header"><span>— Theme 1.</span> Aliquet lectus urna viverra in odio.</div>
+                    <p class="theme-body">Nulla amet, sagittis potenti rhoncus sit. Elit lectus nec pulvinar aliquet donec enim, ornare. Lacus facilisi curabitur turpis varius mauris. Nisl, tempus risus, odio mi suscipit sed. Curabitur faucibus porttitor quis sem lacus, arcu feugiat facilisis.</p>
+                </div>
+
+                <div class="theme-item">
+                    <div class="theme-header"><span style="color: var(--primary-orange); font-size: 24px;">+</span> Theme 2. Orci commodo, viverra orci mollis ut euismod.</div>
+                </div>
+                <div class="theme-item">
+                    <div class="theme-header"><span style="color: var(--primary-orange); font-size: 24px;">+</span> Theme 3. Sagittis vitae facilisi rutrum amet mauris quisque vel.</div>
+                </div>
+            </div>
+
+            <!-- Sticky Sidebar Card -->
+            <aside class="sidebar-card">
+                <div class="sidebar-label">Time</div>
+                <div class="sidebar-value">August 5, 11:00 – 14:00</div>
+                <div class="sidebar-subtext">Metus turpis sit lorem lacus, in elit tellus lacus.</div>
+
+                <div class="sidebar-label">Price</div>
+                <div class="sidebar-value">Free</div>
+                <div class="sidebar-subtext">Nulla sem adipiscing adipiscing felis fringilla.</div>
+
+                <a href="#" class="fb-link">EVENT ON FACEBOOK</a>
+                <button class="btn-join">Join the event</button>
+            </aside>
+        </div>
+
+        <!-- Speaker Section -->
+        <section class="speaker-section">
+            <div class="speaker-img-box">
+                <img src="./56789.png" alt="Kathryn Murphy">
+            </div>
+            <div class="speaker-info">
+                <span class="sidebar-label">Speaker</span>
+                <h3>Kathryn Murphy</h3>
+                <p class="speaker-pos">Analyst and Marketing specialist in IT company</p>
+                <p class="speaker-desc">Mattis adipiscing aliquam eu proin metus a iaculis faucibus. Tempus curabitur venenatis, vulputate venenatis fermentum ante. Nisl, amet id semper semper quis commodo, consequat.</p>
+                
+                <div class="social-links">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefit Section -->
+        <section style="padding: 80px 0;">
+            <span class="sidebar-label">For whom?</span>
+            <h2 class="section-title">Who will benefit from the event:</h2>
+            <div class="benefit-item"><i class="far fa-check-circle"></i> Specialists with more than 1 year of active work experience</div>
+            <div class="benefit-item"><i class="far fa-check-circle"></i> Mobile app designers who want to improve their skills in solving business problems</div>
+            <div class="benefit-item"><i class="far fa-check-circle"></i> Professional designers who want to feel more confident in UX</div>
+        </section>
+
+        <!-- Footer Newsletter -->
+        <div class="newsletter-box">
+            <img src="./vpn.png" width="180" alt="Illustration">
+            <div class="newsletter-text">
+                <h2>Don’t want to miss the best events? Subscribe to our newsletter!</h2>
+                <div class="input-group">
+                    <input type="email" placeholder="Your working email">
+                    <button class="btn-sub">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Section: Leave a Request -->
+    <section class="request-section">
+        <div class="container request-flex">
+            <div class="request-form">
+                <span class="overline">DON'T MISS THE EVENT</span>
+                <h2>Leave a request</h2>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Your working email">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="Your phone number">
+                </div>
+                <button class="btn-large">Join the event</button>
+                <span class="form-note">* You will receive a link to the online lecture in an email after registration.</span>
+            </div>
+            <div class="request-image">
+                <img src="./ghjk.png" alt="Illustration" width="550">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Carousel -->
+    <section class="carousel-section">
+        <div class="container">
+            <div class="carousel-header">
+                <div>
+                    <span class="overline">CHECK OTHER ONLINE EVENTS</span>
+                    <h2>You may be interested in</h2>
+                </div>
+                <div class="carousel-nav">
+                    <div class="nav-btn"><i class="fas fa-arrow-left"></i></div>
+                    <div class="nav-btn"><i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <!-- 05 Aug -->
+                <div class="event-card">
+                    <div class="card-date">05 Aug</div>
+                    <div class="card-time">11:00 - 14:00</div>
+                    <h4>Formation of the organizational structure of the company in the face of uncertainty.</h4>
+                    <p class="card-type">Online master-class</p>
+                    <button class="btn-card">View more</button>
+                </div>
+                <!-- 24 Jul -->
+                <div class="event-card">
+                    <div class="card-date">24 Jul</div>
+                    <div class="card-time">11:00 - 12:30</div>
+                    <h4>Building a customer service department. Best Practices.</h4>
+                    <p class="card-type">Online lecture</p>
+                    <button class="btn-card">View more</button>
+                </div>
+                <!-- 10 Jul -->
+                <div class="event-card">
+                    <div class="card-date">10 Jul</div>
+                    <div class="card-time">9:00 - 14:00</div>
+                    <h4>Find and evaluate: search and assessment tools for candidates.</h4>
+                    <p class="card-type">Online workshop</p>
+                    <button class="btn-card">View more</button>
+                </div>
+            </div>
+
+            <div class="cta-footer">
+                <h3>Do you want more?</h3>
+                <a href="#" class="btn-orange">Explore all events</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">CREATE<span>X</span></div>
+                    <p class="footer-desc">Createx Online School is a leader in online studying. We have lots of courses and programs from the main market experts.</p>
+                    <div class="socials">
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-youtube"></i>
+                        <i class="fab fa-telegram"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Site Map</h4>
+                    <ul class="footer-links">
+                        <li>About Us</li>
+                        <li>Courses</li>
+                        <li>Events</li>
+                        <li>Blog</li>
+                        <li>Contacts</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Courses</h4>
+                    <ul class="footer-links">
+                        <li>Marketing</li>
+                        <li>Management</li>
+                        <li>HR & Recruiting</li>
+                        <li>Design</li>
+                        <li>Development</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <p>(405) 555-0128</p>
+                    <p>hello@createx.com</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sign up to our newsletter</h4>
+                    <input type="email" class="newsletter-input" placeholder="Email address">
+                    <p style="font-size: 10px; opacity: 0.5;">*Subscribe to our newsletter to receive communications and early updates from Createx SEO Agency.</p>
+                </div>
+            </div>
+            <div class="bottom-bar">
+                <span>© All rights reserved. Made with ❤️ by Createx Studio</span>
+                <span>GO TO TOP</span>
+            </div>
+        </div>
+    </footer>
+    
+
+</body>
+</html>

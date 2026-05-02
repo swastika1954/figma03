@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Createx Online School - About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #FF5A30;
+            --dark-text: #1E212C;
+            --gray-text: #787A80;
+            --border-color: #E5E8ED;
+        }
+
+        body { font-family: 'Lato', sans-serif; margin: 0; color: var(--dark-text); line-height: 1.6; }
+        .container { max-width: 1230px; margin: 0 auto; padding: 0 15px; }
+
+        /* --- 1. Header Navigation --- */
+        header.main-nav { border-bottom: 1px solid var(--border-color); padding: 20px 0; }
+        .nav-flex { display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 24px; font-weight: 900; }
+        .logo span { color: var(--primary-orange); }
+        .nav-links { display: flex; gap: 40px; list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 16px; }
+        .nav-links li a { text-decoration: none; color: #424551; }
+        .nav-links li a.active { color: var(--primary-orange); }
+        .nav-actions { display: flex; align-items: center; gap: 36px; }
+        .btn-consult { background: var(--primary-orange); color: white; border: none; padding: 12px 32px; border-radius: 4px; font-weight: 700; cursor: pointer; }
+
+        /* --- 2. Hero Section --- */
+        .about-hero { padding: 80px 0; display: flex; align-items: center; justify-content: space-between; gap: 60px; }
+        .about-content { flex: 1; }
+        .overline { font-weight: 700; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; display: block; }
+        h1 { font-size: 46px; font-weight: 900; margin: 0 0 40px; }
+        .hero-desc { font-size: 16px; color: var(--gray-text); margin-bottom: 48px; max-width: 500px; }
+        .hero-btns { display: flex; gap: 24px; }
+        .btn-outline { border: 1px solid var(--primary-orange); color: var(--primary-orange); padding: 12px 32px; border-radius: 4px; font-weight: 700; background: none; }
+        .btn-solid { background: var(--primary-orange); color: white; padding: 12px 32px; border-radius: 4px; border: none; font-weight: 700; }
+
+        /* --- 3. Video & Stats Section --- */
+        .stats-section { padding: 80px 0; display: flex; gap: 100px; align-items: center; }
+        .video-box { flex: 1; position: relative; }
+        .video-thumbnail { width: 100%; border-radius: 4px; }
+        .watch-video { position: absolute; top: -40px; left: 0; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 14px; }
+        .play-btn { width: 52px; height: 52px; background: var(--primary-orange); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; }
+
+        .stats-list { width: 300px; }
+        .stat-item { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+        .stat-num { font-size: 46px; font-weight: 900; color: var(--primary-orange); line-height: 1; }
+        .stat-label { font-size: 18px; font-weight: 700; color: var(--dark-text); }
+
+        /* --- 4. Values Section --- */
+        .values-section { padding: 120px 0; text-align: center; }
+        .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 60px; }
+        .value-card { padding: 0 20px; border-right: 1px solid var(--border-color); }
+        .value-card:last-child { border-right: none; }
+        .value-icon { font-size: 40px; color: var(--primary-orange); margin-bottom: 24px; }
+        .value-card h4 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+        .value-card p { font-size: 14px; color: var(--gray-text); line-height: 1.5; }
+        :root {
+            --primary: #FF5A30;
+            --dark: #1E212C;
+            --gray: #787A80;
+            --border: #E5E8ED;
+            /* Category Colors from image_b135a4.png */
+            --marketing: #03CEA4;
+            --management: #5A87FC;
+            --hr: #F89828;
+            --design: #F52F6E;
+            --development: #7772F1;
+        }
+
+        body { font-family: 'Lato', sans-serif; margin: 0; color: var(--dark); line-height: 1.6; background-color: #fff; }
+        .container { max-width: 1230px; margin: 0 auto; padding: 0 15px; }
+
+        .section-header { text-align: center; padding: 80px 0 60px; }
+        .overline { font-weight: 700; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 8px; }
+        h2 { font-size: 46px; font-weight: 900; margin: 0; }
+
+        /* --- 1. What We Teach Grid --- */
+        .directions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 120px; }
+        
+        .direction-card { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; transition: 0.3s; background: #fff; }
+        .direction-card:hover { box-shadow: 0 80px 80px -20px rgba(154, 156, 165, 0.12); transform: translateY(-4px); }
+        
+        .card-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+        .card-content { padding: 24px; }
+        
+        .badge { display: inline-block; padding: 1px 8px; border-radius: 4px; color: #fff; font-size: 14px; font-weight: 400; margin-bottom: 16px; }
+        .card-desc { color: var(--gray); font-size: 16px; margin-bottom: 20px; }
+        
+        .check-link { text-decoration: none; font-weight: 700; font-size: 16px; color: var(--dark); display: flex; align-items: center; gap: 8px; }
+        .check-link i { color: var(--primary); font-size: 14px; }
+
+        /* Special "Coming Soon" Card */
+        .coming-soon { background: #F4F7F9; display: flex; align-items: center; justify-content: center; text-align: center; border: none; }
+        .coming-soon h4 { font-size: 20px; font-weight: 700; max-width: 200px; }
+
+        /* --- 2. Studying Process --- */
+        .process-section { padding-bottom: 100px; display: flex; align-items: center; justify-content: space-between; gap: 60px; }
+        .process-content { flex: 1; }
+        
+        .timeline { position: relative; padding-left: 30px; margin-top: 40px; }
+        .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+        
+        .step { position: relative; margin-bottom: 40px; }
+        .step::before { content: ''; position: absolute; left: -34px; top: 8px; width: 8px; height: 8px; background: var(--primary); border-radius: 50%; }
+        
+        .step-label { font-size: 12px; font-weight: 700; color: var(--gray); text-transform: uppercase; margin-bottom: 8px; display: block; }
+        .step h4 { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
+        .step p { color: var(--gray); font-size: 16px; margin: 0; max-width: 450px; }
+
+        .process-img { flex: 1; text-align: right; }
+        .process-img img { max-width: 100%; }
+        :root {
+            --primary-red: #FF3F3A; /* Exact brand red-orange */
+            --dark-text: #1E212C;
+            --gray-text: #787A80;
+            --light-gray: #9A9CA5;
+            --section-bg: #F4F7F9;
+            --team-yellow: #FFCF2D;
+        }
+
+        body { font-family: 'Lato', sans-serif; margin: 0; color: var(--dark-text); -webkit-font-smoothing: antialiased; }
+        .container { max-width: 1230px; margin: 0 auto; padding: 0 15px; }
+        
+        .section-header { text-align: center; padding: 120px 0 60px; }
+        .overline { font-weight: 700; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 8px; }
+        h2 { font-size: 46px; font-weight: 900; margin: 0; }
+
+        /* --- 1. Meet Our Team (Image image_b12ab6.png Top) --- */
+        .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-bottom: 120px; }
+        .team-card { text-align: left; }
+        
+        .image-wrapper { 
+            background: var(--team-yellow); border-radius: 4px; overflow: hidden; margin-bottom: 16px; 
+            position: relative; aspect-ratio: 285 / 340; 
+        }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.3s; }
+        
+        /* Specific Social Icons for Dianne Russell */
+        .social-overlay {
+            position: absolute; bottom: 20px; right: 20px; display: flex; gap: 12px; 
+            color: #fff; font-size: 16px; z-index: 2;
+        }
+
+        .team-info h4 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+        .team-info p { color: var(--gray-text); font-size: 16px; margin: 0; font-weight: 400; }
+
+        /* --- 2. Testimonials (Image image_b12ab6.png Middle) --- */
+        .testimonials-section { background: var(--section-bg); padding: 120px 0; position: relative; }
+        .testimonial-outer { position: relative; max-width: 1020px; margin: 0 auto; display: flex; align-items: center; }
+        
+        .testimonial-card { 
+            background: #fff; padding: 64px 105px; border-radius: 4px; 
+            box-shadow: 0 80px 80px -20px rgba(154, 156, 165, 0.08); flex: 1;
+            position: relative; z-index: 1;
+        }
+        .quote-mark { position: absolute; top: 64px; left: 40px; color: var(--primary-red); opacity: 0.3; font-size: 28px; }
+        
+        .testimonial-text { font-size: 20px; color: #424551; margin-bottom: 24px; line-height: 1.5; }
+        .user-meta { display: flex; align-items: center; gap: 20px; }
+        .user-img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+        .user-name { font-weight: 700; font-size: 16px; display: block; margin-bottom: 4px; }
+        .user-role { font-size: 14px; color: var(--gray-text); }
+
+        /* Exact Navigation Buttons */
+        .nav-btn { 
+            width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; position: absolute; z-index: 2; transition: 0.3s;
+        }
+        .btn-prev { left: -80px; color: var(--dark-text); opacity: 0.3; }
+        .btn-next { right: -24px; background: var(--primary-red); color: #fff; border-radius: 50%; box-shadow: 0 12px 30px rgba(255, 63, 58, 0.3); }
+
+        .slider-pagination { display: flex; justify-content: center; gap: 12px; margin-top: 60px; }
+        .page-dash { width: 30px; height: 3px; background: #B3B7BC; border-radius: 2px; }
+        .page-dash.active { background: #424551; }
+
+        /* --- 3. Partners (Image image_b12ab6.png Bottom) --- */
+        .partners-section { padding: 120px 0; text-align: center; }
+        .partners-grid { 
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 40px 100px; 
+            align-items: center; margin-top: 60px; opacity: 0.4; filter: grayscale(100%);
+        }
+        .partners-grid img { width: 100%; max-width: 140px; }
+        :root {
+            --primary-orange: #FF5A30;
+            --dark-text: #1E212C;
+            --gray-text: #787A80;
+            --light-gray: #9A9CA5;
+            --footer-bg: #1E212C;
+            --blue-card: #E5F2FC;
+            --green-card: #E1F2ED;
+            --yellow-card: #FFF1D1;
+        }
+
+        body { font-family: 'Lato', sans-serif; margin: 0; color: var(--dark-text); line-height: 1.6; }
+        .container { max-width: 1230px; margin: 0 auto; padding: 0 15px; }
+
+        /* --- 1. Latest Posts Section --- */
+        .blog-section { padding: 120px 0; }
+        .blog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+        .overline { font-weight: 700; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; display: block; }
+        h2 { font-size: 46px; font-weight: 900; margin: 0; }
+        .btn-blog { background: var(--primary-orange); color: #fff; border: none; padding: 12px 32px; border-radius: 4px; font-weight: 700; text-decoration: none; font-size: 16px; }
+
+        .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .post-card { border-radius: 4px; overflow: hidden; }
+        .post-img { height: 200px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+        .badge { position: absolute; top: 12px; left: 12px; background: rgba(255, 255, 255, 0.7); padding: 4px 8px; border-radius: 4px; font-size: 12px; display: flex; align-items: center; gap: 6px; color: var(--dark-text); }
+        .post-img img { width: 100%; height: 100%; object-fit: contain; }
+
+        .post-info { padding: 20px 0; }
+        .post-meta { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--gray-text); margin-bottom: 12px; }
+        .post-meta span:not(:last-child)::after { content: '|'; margin-left: 12px; opacity: 0.5; }
+        .post-info h4 { font-size: 20px; font-weight: 700; margin: 0 0 12px; line-height: 1.5; height: 60px; }
+        .post-info p { font-size: 16px; color: var(--gray-text); margin-bottom: 20px; height: 48px; overflow: hidden; }
+        .post-link { font-weight: 700; text-decoration: none; color: var(--dark-text); display: flex; align-items: center; gap: 8px; }
+        .post-link i { color: var(--primary-orange); transition: 0.3s; }
+
+        /* --- 2. Newsletter Section --- */
+        .newsletter-section { background: #FEDBD2; padding: 80px 0; text-align: center; position: relative; overflow: hidden; }
+        .newsletter-content { max-width: 800px; margin: 0 auto; position: relative; z-index: 2; }
+        .newsletter-section h3 { font-size: 46px; font-weight: 900; margin-bottom: 48px; }
+        .subscribe-form { display: flex; justify-content: center; gap: 24px; }
+        .subscribe-form input { width: 420px; padding: 13px 16px; border: 1px solid #D7DADD; border-radius: 4px; outline: none; }
+        .btn-subscribe { background: var(--primary-orange); color: #fff; border: none; padding: 12px 40px; border-radius: 4px; font-weight: 700; font-size: 16px; cursor: pointer; }
+        
+        /* Decorative Graphics */
+        .decor-img { position: absolute; bottom: 0; width: 350px; opacity: 0.8; }
+        .decor-left { left: 0; }
+        .decor-right { right: 0; transform: scaleX(-1); }
+
+        /* --- 3. Full Footer --- */
+        footer { background: var(--footer-bg); color: #fff; padding: 80px 0 20px; font-size: 14px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr 2fr; gap: 40px; margin-bottom: 60px; }
+        .footer-logo { font-size: 24px; font-weight: 900; margin-bottom: 24px; }
+        .footer-logo span { color: var(--primary-orange); }
+        .footer-desc { color: rgba(255,255,255,0.6); margin-bottom: 38px; line-height: 1.5; }
+        .socials { display: flex; gap: 20px; font-size: 20px; }
+        .socials i { opacity: 0.6; cursor: pointer; transition: 0.3s; }
+        .socials i:hover { opacity: 1; color: var(--primary-orange); }
+
+        .footer-col h4 { font-size: 16px; font-weight: 700; margin-bottom: 25px; letter-spacing: 1px; text-transform: uppercase; }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 12px; opacity: 0.6; cursor: pointer; transition: 0.3s; }
+        .footer-links li:hover { opacity: 1; }
+
+        .footer-contact p { display: flex; align-items: center; gap: 12px; opacity: 0.6; margin-bottom: 12px; }
+        .newsletter-footer input { 
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); 
+            padding: 12px; border-radius: 4px; width: 100%; color: #fff; margin-bottom: 12px;
+            box-sizing: border-box;
+        }
+        .newsletter-footer p { font-size: 10px; opacity: 0.5; line-height: 1.4; }
+
+        .bottom-bar { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; font-size: 12px; }
+        .bottom-bar span { opacity: 0.6; }
+        .go-top { cursor: pointer; font-weight: 700; opacity: 0.8; }
+    
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header class="main-nav">
+        <div class="container nav-flex">
+            <div class="logo">CREATE<span>X</span></div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">About Us</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">Events</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contacts</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-consult">Get consultation</button>
+                <div style="font-size: 14px; font-weight: 700;"><i class="far fa-user"></i> Log in / Register</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="about-content">
+                <span class="overline">ABOUT US</span>
+                <h1>Createx Online School</h1>
+                <p class="hero-desc">
+                    <strong>Createx Online School is a leader in online studying. We have lots of courses and programs from the main market experts.</strong><br><br>
+                    We provide relevant approaches to online learning, internships and employment in the largest companies in the country. Our educational programs help you get a new specialty from scratch. During your studies, we will help you find a job. Check the courses and online events that we organize.
+                </p>
+                <div class="hero-btns">
+                    <button class="btn-outline">Explore events</button>
+                    <button class="btn-solid">Browse courses</button>
+                </div>
+            </div>
+            <div class="hero-img">
+                <!-- Exact Illustration from image_b144a4.png -->
+                <img src="./ihate.png" alt="Hero Illustration" width="550">
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="video-box">
+                <div class="watch-video">
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    Watch Video
+                </div>
+                <img src="./cvbn.png" class="video-thumbnail" alt="Video">
+            </div>
+            <div class="stats-list">
+                <div class="stat-item"><span class="stat-num">1200</span> <span class="stat-label">students graduated</span></div>
+                <div class="stat-item"><span class="stat-num">84</span> <span class="stat-label">completed courses</span></div>
+                <div class="stat-item"><span class="stat-num">16</span> <span class="stat-label">qualified tutors</span></div>
+                <div class="stat-item"><span class="stat-num">5</span> <span class="stat-label">years of experience</span></div>
+            </div>
+        </section>
+
+        <!-- Core Values Section -->
+        <section class="values-section">
+            <span class="overline" style="color: var(--dark-text)">WE ALWAYS STAND FOR</span>
+            <h2 style="font-size: 46px; font-weight: 900; margin: 8px 0;">Our core values</h2>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h4>Structured Approach</h4>
+                    <p>Aenean urna dictum adipiscing nec, cras quisque. Nunc, in mauris.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="far fa-comments"></i></div>
+                    <h4>Professional Feedbacks</h4>
+                    <p>Culpa nostrud commodo ea consequat reprehenderit aliquip.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-bullseye"></i></div>
+                    <h4>Efficiency</h4>
+                    <p>Viverra scelerisque consequat net. Adipiscing esse consequat.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="far fa-calendar-alt"></i></div>
+                    <h4>Flexible Shedule</h4>
+                    <p>Aute eiusmod dolore dolore deserunt veniam ad deserunt.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="container">
+        <!-- Section: What We Teach -->
+        <header class="section-header">
+            <span class="overline">OUR MAIN DIRECTIONS</span>
+            <h2>What do we teach</h2>
+        </header>
+
+        <div class="directions-grid">
+            <!-- Marketing -->
+            <div class="direction-card">
+                <img src="./image.png" class="card-img">
+                <div class="card-content">
+                    <span class="badge" style="background: var(--marketing)">Marketing</span>
+                    <p class="card-desc">Odio posuere netus quisque faucibus lectus arcu donec. Eget dictum eu viverra faucibus. Viverra scelerisque consequat.</p>
+                    <a href="#" class="check-link">Check courses <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Management -->
+            <div class="direction-card">
+                <img src="./image (1).png" class="card-img">
+                <div class="card-content">
+                    <span class="badge" style="background: var(--management)">Management</span>
+                    <p class="card-desc">Odio posuere netus quisque faucibus lectus arcu donec. Eget dictum eu viverra faucibus. Viverra scelerisque consequat.</p>
+                    <a href="#" class="check-link">Check courses <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- HR -->
+            <div class="direction-card">
+                <img src="./cubes.png" class="card-img">
+                <div class="card-content">
+                    <span class="badge" style="background: var(--hr)">HR & Recruiting</span>
+                    <p class="card-desc">Odio posuere netus quisque faucibus lectus arcu donec. Eget dictum eu viverra faucibus. Viverra scelerisque consequat.</p>
+                    <a href="#" class="check-link">Check courses <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Design -->
+            <div class="direction-card">
+                <img src="./yourdesignhere.png" class="card-img">
+                <div class="card-content">
+                    <span class="badge" style="background: var(--design)">Design</span>
+                    <p class="card-desc">Odio posuere netus quisque faucibus lectus arcu donec. Eget dictum eu viverra faucibus. Viverra scelerisque consequat.</p>
+                    <a href="#" class="check-link">Check courses <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Development -->
+            <div class="direction-card">
+                <img src="code.png" class="card-img">
+                <div class="card-content">
+                    <span class="badge" style="background: var(--development)">Development</span>
+                    <p class="card-desc">Odio posuere netus quisque faucibus lectus arcu donec. Eget dictum eu viverra faucibus. Viverra scelerisque consequat.</p>
+                    <a href="#" class="check-link">Check courses <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Coming Soon -->
+            <div class="direction-card coming-soon">
+                <h4>New studying program coming soon...</h4>
+            </div>
+        </div>
+
+        <!-- Section: Studying Process -->
+        <section class="process-section">
+            <div class="process-content">
+                <span class="overline" style="text-align: left;">STUDYING PROCESS</span>
+                <h2 style="text-align: left; margin-bottom: 40px;">That's how we do it</h2>
+                
+                <div class="timeline">
+                    <div class="step">
+                        <span class="step-label">STEP 1</span>
+                        <h4>Watching online video lectures</h4>
+                        <p>Aliquam turpis viverra quam elit interdum blandit posuere pellentesque. Nisl, imperdiet gravida massa neque.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-label">STEP 2</span>
+                        <h4>Passing test</h4>
+                        <p>Facilisis pellentesque quis accumsan ultricies. Eu egestas eget feugiat lacus, amet, sollicitudin egestas laoreet etiam.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-label">STEP 3</span>
+                        <h4>Curator's feedback</h4>
+                        <p>Eget amet, enim pharetra leo egestas nisl, odio imperdiet facilisis. Aliquet orci varius volutpat egestas facilisi lobortis.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-label">STEP 4</span>
+                        <h4>Corrections if needed</h4>
+                        <p>Non tempor pulvinar tincidunt aliquam. Placerat ultricies malesuada dui auctor.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="process-img">
+                <img src="./gard.png" alt="Graduate Illustration">
+            </div>
+        </section>
+    </div>
+    <div class="container">
+        <!-- Team Section -->
+        <header class="section-header">
+            <span class="overline">BEST TUTORS ARE ALL HERE</span>
+            <h2>Meet our team</h2>
+        </header>
+
+        <div class="team-grid">
+            <!-- Row 1 -->
+            <div class="team-card">
+                <div class="image-wrapper">
+                    <img src="./2.png">
+                    <div class="social-overlay"><i class="fab fa-facebook"></i><i class="fab fa-instagram"></i><i class="fab fa-linkedin-in"></i></div>
+                </div>
+                <div class="team-info"><h4>Dianne Russell</h4><p>Founder and CEO</p></div>
+            </div>
+            <div class="team-card">
+                <div class="image-wrapper"><img src="./6.png"></div>
+                <div class="team-info"><h4>Jerome Bell</h4><p>Founder and Program Director</p></div>
+            </div>
+            <div class="team-card">
+                <div class="image-wrapper"><img src="./5.png"></div>
+                <div class="team-info"><h4>Kristin Watson</h4><p>Marketer, Curator of Marketing Course</p></div>
+            </div>
+            <div class="team-card">
+                <div class="image-wrapper"><img src="./3.png"></div>
+                <div class="team-info"><h4>Marvin McKinney</h4><p>PM, Curator of Management Course</p></div>
+            </div>
+            <!-- Row 2 -->
+            <div class="team-card">
+                <div class="image-wrapper"><img src="./9.png"></div>
+                <div class="team-info"><h4>Leslie Alexander Li</h4><p>Curator of HR & Recruiting Course</p></div>
+            </div>
+            <div class="team-card">
+                <div class="image-wrapper"><img src="./56789.png"></div>
+                <div class="team-info"><h4>Kathryn Murphy</h4><p>Analyst and Marketing specialist</p></div>
+            </div>
+            <div class="team-card">
+                <div class="image-wrapper"><img src="./h.png"></div>
+                <div class="team-info"><h4>Brooklyn Simmons</h4><p>Curator of Development Course</p></div>
+            </div>
+            <div class="team-card">
+                <div class="image-wrapper"><img src="./jj.png"></div>
+                <div class="team-info"><h4>Cody Fisher</h4><p>UX Designer, Curator of Design Course</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <header class="section-header">
+                <span class="overline">TESTIMONIALS</span>
+                <h2>What our students say</h2>
+            </header>
+
+            <div class="testimonial-outer">
+                <div class="nav-btn btn-prev"><i class="fas fa-arrow-left"></i></div>
+                <div class="nav-btn btn-next"><i class="fas fa-arrow-right"></i></div>
+                
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-mark"></i>
+                    <p class="testimonial-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Justo, amet lectus quam viverra mus lobortis fermentum amet, eu. Pulvinar eu sed purus facilisi. Vitae id turpis tempus ornare turpis quis non. Congue tortor in euismod vulputate etiam eros. Pulvinar neque pharetra arcu diam maecenas diam integer in.
+                    </p>
+                    <div class="user-meta">
+                        <img src="./eleanor.png" class="user-img">
+                        <div>
+                            <span class="user-name">Eleanor Pena</span>
+                            <span class="user-role">Position, Course</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-pagination">
+                <div class="page-dash active"></div>
+                <div class="page-dash"></div>
+                <div class="page-dash"></div>
+                <div class="page-dash"></div>
+                <div class="page-dash"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <span class="overline">BEST JOBS FOR YOU</span>
+            <h2>Our students work here</h2>
+            <div class="partners-grid">
+                <!-- Row 1 placeholders for original logos -->
+                <div style="font-weight: 900; color: #B3B7BC;">InDepth Consulting</div>
+                <div style="font-weight: 900; color: #B3B7BC;">HIGHER FIT</div>
+                <div style="font-weight: 900; color: #B3B7BC;">SENTINAL CONSULTING</div>
+                <div style="font-weight: 900; color: #B3B7BC;">HAPPY HOME</div>
+                <div style="font-weight: 900; color: #B3B7BC;">ForSale</div>
+                <div style="font-weight: 900; color: #B3B7BC; display: flex; align-items: center; gap: 5px;">
+                    <i class="fas fa-home" style="color: #03CEA4;"></i> Sunset Realty
+                </div>
+                <!-- Row 2 -->
+                <div style="font-weight: 900; color: #B3B7BC;">Atlantic Health</div>
+                <div style="font-weight: 900; color: #B3B7BC;">Del Mar Strategy</div>
+                <div style="font-weight: 900; color: #B3B7BC;">Complete Health</div>
+                <div style="font-weight: 900; color: #B3B7BC;">NATIONAL</div>
+                <div style="font-weight: 900; color: #B3B7BC;">ULTIMATE GYM</div>
+                <div style="font-weight: 900; color: #B3B7BC;">United Strategy</div>
+            </div>
+        </div>
+    </section>
+    <!-- Section: Latest Posts -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="blog-header">
+                <div>
+                    <span class="overline">OUR BLOG</span>
+                    <h2>Latest posts</h2>
+                </div>
+                <a href="#" class="btn-blog">Go to blog</a>
+            </div>
+
+            <div class="blog-grid">
+                <!-- Post 1: Podcast -->
+                <div class="post-card">
+                    <div class="post-img" style="background: var(--blue-card);">
+                        <div class="badge"><i class="fas fa-microphone"></i> Podcast</div>
+                        <img src="./89.png" alt="Marketing">
+                    </div>
+                    <div class="post-info">
+                        <div class="post-meta"><span>Marketing</span><span>September 4, 2020</span><span>36 min</span></div>
+                        <h4>What is traffic arbitrage and does it really make money?</h4>
+                        <p>Pharetra, ullamcorper iaculis viverra parturient sed id sed. Convallis proin dignissim lacus, purus gravida...</p>
+                        <a href="#" class="post-link">Listen <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Post 2: Video -->
+                <div class="post-card">
+                    <div class="post-img" style="background: var(--green-card);">
+                        <div class="badge"><i class="fas fa-video"></i> Video</div>
+                        <img src="./78.png" alt="Management">
+                    </div>
+                    <div class="post-info">
+                        <div class="post-meta"><span>Management</span><span>August 25, 2020</span><span>45 min</span></div>
+                        <h4>What to do and who to talk to if you want to get feedback on the product</h4>
+                        <p>Neque a, senectus consectetuer odio in aliquet nec eu. Ultricies ac nibh urna urna sagittis faucibus...</p>
+                        <a href="#" class="post-link">Watch <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Post 3: Article -->
+                <div class="post-card">
+                    <div class="post-img" style="background: var(--yellow-card);">
+                        <div class="badge"><i class="fas fa-file-alt"></i> Article</div>
+                        <img src="./45678.png" alt="Design">
+                    </div>
+                    <div class="post-info">
+                        <div class="post-meta"><span>Design</span><span>August 8, 2020</span></div>
+                        <h4>Should you choose a creative profession if you are attracted to creativity?</h4>
+                        <p>Curabitur nisl tincidunt eros venenatis vestibulum ac placerat. Tortor, viverra sed vulputate ultrices...</p>
+                        <a href="#" class="post-link">Read <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Newsletter -->
+    <section class="newsletter-section">
+        <!-- Decorative Illustration Backgrounds from image_b0c922.png -->
+        <img src="./ql.png" class="decor-img decor-left" alt="">
+        <img src="./ql.png" class="decor-img decor-right" alt="">
+        
+        <div class="newsletter-content">
+            <span class="overline">DON'T MISS ANYTHING</span>
+            <h3>Subscribe to the Createx School announcements</h3>
+            <div class="subscribe-form">
+                <input type="email" placeholder="Your working email">
+                <button class="btn-subscribe">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">CREATE<span>X</span></div>
+                    <p class="footer-desc">Createx Online School is a leader in online studying. We have lots of courses and programs from the main market experts.</p>
+                    <div class="socials">
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-youtube"></i>
+                        <i class="fab fa-telegram"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>SITE MAP</h4>
+                    <ul class="footer-links">
+                        <li>About Us</li>
+                        <li>Courses</li>
+                        <li>Events</li>
+                        <li>Blog</li>
+                        <li>Contacts</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>COURSES</h4>
+                    <ul class="footer-links">
+                        <li>Marketing</li>
+                        <li>Management</li>
+                        <li>HR & Recruiting</li>
+                        <li>Design</li>
+                        <li>Development</li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h4>CONTACT US</h4>
+                    <p><i class="fas fa-phone"></i> (405) 555-0128</p>
+                    <p><i class="fas fa-envelope"></i> hello@createx.com</p>
+                </div>
+                <div class="footer-col newsletter-footer">
+                    <h4>SIGN UP TO OUR NEWSLETTER</h4>
+                    <input type="email" placeholder="Email address">
+                    <p>*Subscribe to our newsletter to receive communications and early updates from Createx SEO Agency.</p>
+                </div>
+            </div>
+            <div class="bottom-bar">
+                <span>© All rights reserved. Made with ❤️ by Createx Studio</span>
+                <span class="go-top">GO TO TOP</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
